@@ -142,7 +142,7 @@ export const courses = [
     name: 'The Mind & Life Transformation Collection',
     short: 'Practical tools and timeless wisdom for a calmer, clearer and more meaningful life.',
     badge: 'Bundle',
-    price: 299,
+    price: 229,
     level: 'All Levels',
     length: 'Collection',
     tag: 'Self-Growth',
@@ -181,7 +181,7 @@ export const courses = [
       },
       {
         q: 'How do I enrol and pay?',
-        a: 'The Buy Now button enrols you right here on this site, and the collection opens in My Courses. The price is $299 USD.',
+        a: 'The Buy Now button enrols you right here on this site, and the collection opens in My Courses. The price is $229 USD.',
       },
       {
         q: 'Is it a single course or a library?',
@@ -190,7 +190,7 @@ export const courses = [
     ],
     seo: {
       title: 'The Mind & Life Transformation Collection, CFT by Zalah',
-      desc: 'Five practical teachings for a calmer, clearer and more meaningful life, including the 10-Part Consciousness Accelerator. $299 USD.',
+      desc: 'Five practical teachings for a calmer, clearer and more meaningful life, including the 10-Part Consciousness Accelerator. $229 USD.',
     },
     community: makeCommunity('The Mind & Life Transformation Collection'),
   },
