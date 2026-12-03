@@ -63,8 +63,8 @@ export default function ResetPassword() {
       image="/images/photos/mountain-sit.webp"
       eyebrow="Account Recovery"
       lead="Choose a new password. When it is saved, every other device signing in with the old password is signed out."
-      titleLead="Choose a "
-      titleAccent="New Password"
+      titleLead="Choose a New "
+      titleAccent="Password"
     >
       <AuthCardHead title={done ? 'Password updated' : 'Set a new password'} sub={done ? 'Sign in with it to continue.' : 'This link proves who you are, so it works only once.'} />
 
