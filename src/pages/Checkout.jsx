@@ -126,8 +126,10 @@ export default function Checkout() {
     const search = new URLSearchParams();
     if (selection) search.set(selection.kind, selection.ref);
     // The chosen discount is part of what is being reviewed: dropping it from
-    // the address would re-price the summary under the student's feet.
-    for (const key of ['discount', 'status']) if (params.get(key)) search.set(key, params.get(key));
+    // the address would re-price the summary under the student's feet. A key the
+    // caller names on purpose belongs to the caller, that is how Remove clears it.
+    const named = new Set(Object.keys(values));
+    for (const key of ['discount', 'status']) if (!named.has(key) && params.get(key)) search.set(key, params.get(key));
     for (const [key, value] of Object.entries(values)) if (value) search.set(key, String(value));
     setParams(search, { replace: true });
   }, [selection?.kind, selection?.ref, params.toString(), setParams]);
@@ -310,7 +312,7 @@ export default function Checkout() {
               <label className="cq-post-dek" htmlFor="cq-discount">Discount code (optional)</label>
               <input id="cq-discount" maxLength={40} value={draftCode} placeholder="For example WELCOME10" onChange={(event) => setDraftCode(event.target.value)} />
               <button type="submit" className="btn btn-ghost">Apply</button>
-              {discountCode && <button type="button" className="btn btn-ghost" onClick={() => { setDraftCode(''); keepSearch({}); }}>Remove</button>}
+              {discountCode && <button type="button" className="btn btn-ghost" onClick={() => { setDraftCode(''); keepSearch({ discount: '' }); }}>Remove</button>}
             </form>}
 
             {!offering.availableForPurchase && <StatusLine tone="error">Enrolment is not open yet: the lessons for this offering are still being prepared. You will not be charged.</StatusLine>}

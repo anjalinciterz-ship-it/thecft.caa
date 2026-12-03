@@ -29,6 +29,18 @@ for (const next of ['https://outside.test', '//outside.test', '/\\outside.test',
     assert.equal(authDestination(`?next=${encodeURIComponent(next)}`), '/dashboard');
   });
 }
+test('A discount code survives the detour through the sign-in page', () => {
+  const code = 'CFT-TEST-ABCDEFGHJKMNPQRSTVWX';
+  assert.equal(authDestination(`?course=accelerator&discount=${code}`), `/checkout?course=accelerator&discount=${code}`);
+  assert.equal(authDestination(`?program=complete&discount=${code}`), `/checkout?program=complete&discount=${code}`);
+  assert.equal(authLink('/login', `?course=sa1&discount=${code}`), `/login?course=sa1&discount=${code}`);
+  assert.equal(authDestination(authLink('/login', `?course=sa1&discount=${code}`).split('?')[1]), `/checkout?course=sa1&discount=${code}`);
+});
+test('A code the checkout field could not hold is not carried', () => {
+  assert.equal(authDestination(`?course=sa1&discount=${encodeURIComponent('a'.repeat(41))}`), '/checkout?course=sa1');
+  assert.equal(authDestination(`?course=sa1&discount=${encodeURIComponent('bad code!')}`), '/checkout?course=sa1');
+  assert.equal(authLink('/login', '?next=%2Fdashboard&discount=CFT-TEST-ONE'), '/login?next=%2Fdashboard');
+});
 test('Known internal destinations and their query parameters survive', () => {
   assert.equal(safeAuthNext('/dashboard/orders?order=example'), '/dashboard/orders?order=example');
   assert.equal(safeAuthNext('/admin/courses'), '/admin/courses');

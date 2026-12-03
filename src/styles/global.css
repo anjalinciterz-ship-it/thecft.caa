@@ -168,6 +168,10 @@ p{margin:0 0 1em;}
 }
 .btn:hover{transform:translateY(-3px);}
 .btn:focus-visible{outline:2px solid var(--gold-400);outline-offset:3px;}
+/* A disabled CTA has to look disabled. The gold pill is otherwise identical to the
+   one that opens the card page, and the hover lift makes it look pressable. */
+.btn:disabled{opacity:.55;cursor:not-allowed;box-shadow:none;}
+.btn:disabled:hover{transform:none;}
 .btn-gold{background:var(--gold-grad);color:#120a24;box-shadow:0 10px 30px rgba(232,185,95,0.35);}
 .btn-gold:hover{box-shadow:0 16px 40px rgba(232,185,95,0.5);}
 .btn-ghost{background:rgba(255,255,255,0.06);border-color:rgba(255,255,255,0.35);color:var(--text);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);}
@@ -2792,6 +2796,9 @@ img.touch-f-ico{width:16px;height:16px;object-fit:contain;}
   color-scheme:light;outline:none;transition:border-color .2s;
 }
 .cq-show-cta input::placeholder{color:rgba(18,10,36,.62);}
+/* A coupon is typed by hand and the field allows 40 characters. At the flex row's
+   default width the end of a long code is hidden, so a mistyped one looks right. */
+.cq-show-cta input#cq-discount{flex:1 1 260px;max-width:380px;}
 .cq-show-cta input:focus{border-color:var(--gold-400);}
 .cq-price{font-family:var(--font-display);font-weight:600;font-size:calc(22px * var(--ts-h,1));color:var(--plum-text);}
 .cq-price em{font-family:var(--font-body);font-style:normal;font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--gold-ink);}

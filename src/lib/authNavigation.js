@@ -1,5 +1,6 @@
 const coursePattern = /^[a-z0-9][a-z0-9-]{0,119}$/i;
 const programPattern = /^[a-z0-9][a-z0-9-]{0,119}$/i;
+const discountPattern = /^[a-z0-9_-]{1,40}$/i;
 
 export function safeAuthNext(value) {
   if (typeof value !== 'string' || /[\\\u0000-\u001f\u007f]/.test(value)) return null;
@@ -21,10 +22,14 @@ export function safeAuthNext(value) {
  */
 export function authDestination(search) {
   const params = new URLSearchParams(search);
+  // A code has to survive the sign-in detour. Dropping it here would put someone
+  // back on the review page at the full price after they typed a discount.
+  const discount = params.get('discount');
+  const carried = discount && discountPattern.test(discount) ? `&discount=${encodeURIComponent(discount)}` : '';
   const course = params.get('course');
-  if (course && coursePattern.test(course)) return `/checkout?course=${encodeURIComponent(course)}`;
+  if (course && coursePattern.test(course)) return `/checkout?course=${encodeURIComponent(course)}${carried}`;
   const program = params.get('program');
-  if (program && programPattern.test(program)) return `/checkout?program=${encodeURIComponent(program)}`;
+  if (program && programPattern.test(program)) return `/checkout?program=${encodeURIComponent(program)}${carried}`;
   return safeAuthNext(params.get('next')) || '/dashboard';
 }
 
@@ -38,6 +43,12 @@ export function authLink(path, search) {
   else {
     const destination = safeAuthNext(params.get('next'));
     if (destination) next.set('next', destination);
+  }
+  // Alongside a chosen offering only. A bare `next` destination already carries
+  // its own query, and a discount with no course attached means nothing.
+  const discount = params.get('discount');
+  if (next.has('course') || next.has('program')) {
+    if (discount && discountPattern.test(discount)) next.set('discount', discount);
   }
   return `${path}${next.size ? `?${next}` : ''}`;
 }
