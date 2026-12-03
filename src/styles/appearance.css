@@ -164,10 +164,16 @@
   .cn-card .form-field input, .cn-card .form-field textarea,
   .fq-search input, .bl-search input, .cq-show-cta input)::placeholder{color:rgba(237,231,245,.48);}
 
-/* Dropdown chevrons were stroked in deep gold. */
+/* Dropdown chevrons were stroked in deep gold. The night copy has to carry the
+   whole treatment, not just the picture: without the repeat and position, a
+   14x9 arrow tiles across the entire field and reads as a pattern, and without
+   appearance:none the browser draws its own arrow on top of it. */
 [data-theme='dark'] :is(.touch-pop .form-field select, .cn-card .form-field select){
+  appearance:none;-webkit-appearance:none;padding-right:42px;cursor:pointer;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9' fill='none' stroke='%23f3cf8c' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.2 7 7.2 13 1.2'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 16px center;background-size:14px 9px;
 }
+[data-theme='dark'] :is(.touch-pop .form-field select, .cn-card .form-field select) option{color:#120a24;background:#f8f5ef;}
 
 /* Chips and modal buttons that were frosted white on paper. */
 [data-theme='dark'] .cq-chip{background:rgba(255,255,255,.06);}
