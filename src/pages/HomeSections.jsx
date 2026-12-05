@@ -183,7 +183,8 @@ function Voices() {
       </div>
       <div className="container text-center mt-32">
         <Link to="/testimonials" className="btn btn-ghost">
-          View All Testimonials →
+          View All Testimonials
+          <Icon name="arrow" size={16} />
         </Link>
       </div>
     </section>

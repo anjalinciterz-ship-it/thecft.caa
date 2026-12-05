@@ -376,8 +376,8 @@ p{margin:0 0 1em;}
 .hero-slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .9s ease;}
 .hero-slide.is-active{opacity:1;visibility:visible;}
 .hero-dots{position:absolute;right:2.6%;bottom:3%;z-index:5;padding:6px 9px;border-radius:999px;background:rgba(16,8,34,.34);}
-.hero-dots .slider-dot{background:rgba(248,245,239,.42);border-color:transparent;}
-.hero-dots .slider-dot.is-active{background:linear-gradient(98deg,#fbe7bc,#ce9c42);}
+.hero-dots .slider-dot{--dot-fill:rgba(248,245,239,.42);}
+.hero-dots .slider-dot.is-active{--dot-fill:linear-gradient(98deg,#fbe7bc,#ce9c42);}
 /* Light wash only where the copy sits — keeps the artwork's own saturation. */
 .hero-veil{
   position:absolute;inset:0;pointer-events:none;
@@ -585,9 +585,9 @@ p{margin:0 0 1em;}
   }
   .hero-dots{left:50%;right:auto;bottom:14px;transform:translateX(-50%);padding:0;background:none;gap:20px;}
   /* No extra hit zone is needed here and one would be worse than none: the
-     tap-target pass already makes every .slider-dot a 45x44 button that paints
-     its 9px circle with background-clip, so the thumb target is the button
-     itself. An ::after on top of that would only overlap its neighbour. */
+     tap-target pass already makes every .slider-dot a 45x44 button whose nine
+     pixel circle is painted by its own ::before, so the thumb target is the
+     button itself. An ::after on top of that would only overlap its neighbour. */
 }
 
 /* Phone: one centred column over the photograph, tap-sized buttons. */
@@ -861,14 +861,25 @@ section{padding:var(--section-py) 0;}
 .slider-nav:disabled{opacity:.28;cursor:default;}
 .slider-nav.prev{left:-14px;transform:rotate(180deg);}
 .slider-nav.next{right:-14px;}
+/* The dot is painted by its own ::before, not by the button's background, and
+   the fill is a custom property. Two reasons: a `background:` shorthand anywhere
+   in a theme layer resets background-clip, which is how the phone rows came to
+   paint the whole 45px tap area as a slab; and a fixed-size ::before keeps the
+   dot nine pixels wide however wide the row makes its slot, which is what lets
+   the phones share the line out by flex. */
 .slider-dots{display:flex;justify-content:center;gap:9px;}
 .slider-dot{
-  width:9px;height:9px;padding:0;border-radius:50px;cursor:pointer;
-  background:rgba(255,255,255,0.18);border:1px solid rgba(255,255,255,0.22);
-  transition:width .3s ease, background .3s ease, border-color .3s ease;
+  position:relative;width:9px;height:9px;padding:0;border:0;border-radius:50px;cursor:pointer;background:none;
+  --dot-fill:rgba(255,255,255,0.18);--dot-w:9px;
+  transition:width .3s ease;
 }
-.slider-dot:hover{background:rgba(243,220,166,0.5);}
-.slider-dot.is-active{width:30px;background:linear-gradient(98deg,#fbe7bc,#ce9c42);border-color:transparent;}
+.slider-dot::before{
+  content:"";position:absolute;left:50%;top:50%;width:var(--dot-w);height:var(--dot-h,9px);
+  transform:translate(-50%,-50%);border-radius:50px;background:var(--dot-fill);
+  transition:width .3s ease, height .3s ease, background .3s ease;
+}
+.slider-dot:hover{--dot-fill:rgba(243,220,166,0.5);}
+.slider-dot.is-active{width:30px;--dot-w:30px;--dot-fill:linear-gradient(98deg,#fbe7bc,#ce9c42);}
 @media(max-width:1100px){.slider-track{grid-auto-columns:calc((100% - 24px)/2);}.slider-nav.prev{left:-8px;}.slider-nav.next{right:-8px;}}
 @media(max-width:680px){.slider-track{grid-auto-columns:100%;}.slider-nav{display:none;}}
 
@@ -1948,9 +1959,9 @@ section{padding:var(--section-py) 0;}
 .ts-word{color:rgba(18,10,36,.07);}
 .ts-card{background:var(--surface-white);border:1px solid rgba(18,10,36,.08);box-shadow:var(--shadow-soft);}
 .ts-card.is-left,.ts-card.is-right{filter:brightness(.96) saturate(.85);}
-.ts-dots .slider-dot{background:rgba(18,10,36,.16);border-color:rgba(18,10,36,.2);}
-.ts-dots .slider-dot:hover{background:rgba(232,185,95,.6);}
-.ts-dots .slider-dot.is-active{background:var(--gold-grad);border-color:transparent;}
+.ts-dots .slider-dot{--dot-fill:rgba(18,10,36,.16);}
+.ts-dots .slider-dot:hover{--dot-fill:rgba(232,185,95,.6);}
+.ts-dots .slider-dot.is-active{--dot-fill:var(--gold-grad);}
 
 /* ---------- H. Insights: white band, editorial cards ---------- */
 .ins-band{background:var(--color-pure-white);}
@@ -3709,7 +3720,7 @@ img.touch-f-ico{width:16px;height:16px;object-fit:contain;}
   .bs-nav{display:flex;align-items:center;justify-content:space-between;gap:14px;max-width:440px;margin:18px auto 0;}
   .bs-arrow{display:grid;place-items:center;width:46px;height:46px;flex:none;border:1px solid rgba(232,185,95,.5);border-radius:50%;background:none;color:var(--gold-ink);}
   .bs-nav .slider-dots{justify-content:center;}
-  .bs-nav .slider-dot{background:rgba(18,10,36,.16);border-color:rgba(18,10,36,.2);}
+  .bs-nav .slider-dot{--dot-fill:rgba(18,10,36,.16);}
 
   /* TESTIMONIALS: stars, side peeks,
      circle arrows flanking centered dots. */
@@ -3720,8 +3731,9 @@ img.touch-f-ico{width:16px;height:16px;object-fit:contain;}
   .ts-nav{display:flex;align-items:center;justify-content:space-between;gap:14px;max-width:440px;margin:18px auto 0;}
   .ts-arrow{display:grid;place-items:center;width:46px;height:46px;flex:none;border:1px solid rgba(232,185,95,.5);border-radius:50%;background:none;color:var(--gold-ink);}
   .ts-nav .ts-dots{justify-content:center;}
-  /* These bands keep the active dot a circle rather than a pill; inside the
-     touch block's 8px hit padding that is 10 content + 16 tap area. */
+  /* These bands keep the active dot a circle rather than a pill. The width here
+     is only the design intent: the phone block at the end of the file hands the
+     slots out by flex so the row can never outgrow the line. */
   .ts-nav .slider-dot.is-active,.bs-nav .slider-dot.is-active{width:26px;border-radius:50%;}
   .rot-l{transform:rotate(90deg);}
   .rot-r{transform:rotate(-90deg);}
@@ -4098,16 +4110,41 @@ img.touch-f-ico{width:16px;height:16px;object-fit:contain;}
   .ft-socials{gap:6px;flex-wrap:wrap;}
   .ft-socials a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;}
   .ft-made{display:inline-flex;align-items:center;min-height:44px;}
-  /* The dot is painted inside the padding box so nine gold pixels can be
-     tapped as a forty-four; the row loses its gaps to keep the spacing the
-     same, because the padding now supplies it. The two- and three-class
-     selectors are deliberate: a bare .slider-dot loses to .ts-nav .slider-dot
-     .is-active on specificity, and media queries do not add any. */
+  /* The dot's own ::before paints the nine pixels, so the button can grow to a
+     thumb-sized box without the picture growing with it. The row loses its gaps
+     to keep the spacing the same, because the wider buttons now supply it. The
+     two- and three-class selectors are deliberate: a bare .slider-dot loses to
+     .ts-nav .slider-dot.is-active on specificity, and media queries add none. */
   .slider-dots{gap:0;}
-  .slider-dots .slider-dot{width:45px;height:44px;padding:18px;border:0;background-clip:content-box;-webkit-background-clip:content-box;}
-  /* The variant rules paint the active dot with the `background` shorthand, and
-     that shorthand resets background-clip to border-box, which would fill the
-     whole forty-four pixel hit area with gold. The clip is restated here, with
-     the variant classes named, because they otherwise win on specificity. */
-  .slider-dots .slider-dot.is-active,.ts-nav .slider-dot.is-active,.bs-nav .slider-dot.is-active,.hero-dots .slider-dot.is-active,.ts-dots .slider-dot.is-active,.bs-dots .slider-dot.is-active{width:66px;background-clip:content-box;-webkit-background-clip:content-box;}
+  .slider-dots .slider-dot{width:45px;height:44px;}
+  .slider-dots .slider-dot.is-active,.ts-nav .slider-dot.is-active,.bs-nav .slider-dot.is-active,.hero-dots .slider-dot.is-active,.ts-dots .slider-dot.is-active,.bs-dots .slider-dot.is-active{width:66px;}
+}
+
+/* ---------- Phone dot rows ----------
+   Eight testimonials, ten book covers: these rows have to seat that many
+   targets on a 320px line with an arrow at each end, and no fixed hit width
+   does that at every count. The slots are shared out by flex instead. Because
+   the painted dot is a fixed-size ::before rather than the button's own
+   background, a narrower slot costs tap width but never produces a fatter dot,
+   and the row can no longer push an arrow off the screen. The active dot stays
+   a circle rather than a pill, as the mobile comps have it. */
+@media (max-width:760px){
+  .ts-nav,.bs-nav{gap:10px;}
+  .ts-arrow,.bs-arrow{width:42px;height:42px;}
+  .ts-nav .slider-dots,.bs-nav .slider-dots{flex:1 1 0;min-width:0;}
+  .ts-nav .slider-dot,.bs-nav .slider-dot{flex:1 1 0;width:auto;min-width:0;max-width:45px;}
+  .ts-nav .slider-dot.is-active,.bs-nav .slider-dot.is-active{width:auto;max-width:45px;--dot-w:13px;--dot-h:13px;}
+  /* "Get Started" is one label, not two. With the row this tight a wrappable
+     button breaks it across lines and the pill doubles in height on a phone. */
+  .nav-actions .btn{white-space:nowrap;}
+}
+@media (max-width:420px){
+  /* Crest, wordmark, pill, menu button: four fixed things on a 324px line, and
+     the pill is the one that must not wrap or drift. The touch block further up
+     gives every .btn-sm 20px of side padding and is later in the file than the
+     420px rule near the header, so the tightening has to be restated here at
+     three classes to actually land; that is what buys the wordmark its gap. */
+  .nav-wrap{padding:14px 18px;}
+  .brand{gap:9px;}
+  .nav-actions .btn-gold.btn-sm{padding:11px 16px;}
 }

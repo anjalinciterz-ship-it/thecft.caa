@@ -126,9 +126,11 @@
 [data-theme='dark'] .ts-quote p{color:#f8f5ef;}
 [data-theme='dark'] .ts-role{color:rgba(237,231,245,.62);}
 
-/* Slider dots picked out of the dark for paper bands. */
-[data-theme='dark'] :is(.ts-dots, .bs-nav) .slider-dot{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.26);}
-[data-theme='dark'] :is(.ts-dots, .bs-nav) .slider-dot.is-active{background:var(--gold-grad);border-color:transparent;}
+/* Slider dots picked out of the dark for paper bands. The fill is the custom
+   property rather than `background`, because a shorthand here used to reset the
+   background-clip set in the touch block and painted the whole tap area gold. */
+[data-theme='dark'] :is(.ts-dots, .bs-nav) .slider-dot{--dot-fill:rgba(255,255,255,.18);}
+[data-theme='dark'] :is(.ts-dots, .bs-nav) .slider-dot.is-active{--dot-fill:var(--gold-grad);}
 
 /* Hover veils and empty-state chips drawn in faded black. */
 [data-theme='dark'] .bs-card::after{background:rgba(255,255,255,.06);}
@@ -155,6 +157,12 @@
 [data-theme='dark'] :is(.fq-tools, .bl-tools){border-bottom-color:rgba(255,255,255,.12);}
 [data-theme='dark'] :is(.fq-main, .bl-main, .bl-related, .fq-close){border-color:rgba(255,255,255,.12);}
 [data-theme='dark'] :is(.cn-again, .btn-ghost) {border-color:rgba(255,255,255,.3);}
+/* The band-scoped copy of that hairline is written in global.css at three
+   classes, so the two-class rule above cannot reach inside a band: on the plum
+   night copy of a paper band the outline stayed faded black and measured 1.02:1
+   against it, which is why "View All Testimonials" read as plain text. Answered
+   at the same weight, one step higher. */
+[data-theme='dark'] :is(.jy-band, .cq-band:not(.cq-plum), .bs-band, .ts-band, .ins-band, .faq-band, .touch-band, .fq-band, .bl-band) .btn-ghost{border-color:rgba(255,255,255,.34);background:rgba(255,255,255,.05);}
 
 /* Placeholders were picked out of black. */
 [data-theme='dark'] :is(input, textarea)::placeholder{color:rgba(237,231,245,.5);}
