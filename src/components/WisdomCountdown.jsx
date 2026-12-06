@@ -116,11 +116,18 @@ export default function WisdomCountdown({ heading = 'The next call starts in', v
           ))}
         </div>
         <p className="wc2-when">
-          <Icon name="calendar" size={16} />
-          <b>{day}</b>
+          <span className="wc2-when-day">
+            <Icon name="calendar" size={16} />
+            <b>{day}</b>
+          </span>
           <i aria-hidden="true" />
           <span>{held}</span>
-          {mine && <em>· {mine} your time</em>}
+          {mine && (
+            <>
+              <i aria-hidden="true" />
+              <em>{mine} your time</em>
+            </>
+          )}
         </p>
       </div>
     );

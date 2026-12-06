@@ -955,15 +955,8 @@ section{padding:var(--section-py) 0;}
   display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:18px;
 }
 .ft-feather{justify-self:start;height:96px;border-radius:18px;}
-.ft-legal{justify-self:center;display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;}
+.ft-legal{justify-self:center;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;}
 .ft-copy{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--plum-text);}
-.ft-legal a{
-  font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--plum-text);
-  text-decoration:none;border-bottom:1px solid transparent;padding-bottom:1px;transition:color .2s,border-color .2s;
-}
-.ft-legal a:hover,.ft-legal a:focus-visible{color:var(--violet-500);border-bottom-color:currentColor;}
-.ft-legal a:focus-visible{outline:2px solid var(--color-champagne-gold);outline-offset:3px;}
-.ft-sep{width:1px;height:16px;background:rgba(18,10,36,.22);flex:none;}
 .ft-made{justify-self:end;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-ink);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:1px;transition:color .2s,border-color .2s;}
 .ft-made:hover,.ft-made:focus-visible{color:#6d5115;border-bottom-color:currentColor;}
 .ft-made:focus-visible{outline:2px solid var(--color-champagne-gold);outline-offset:3px;}
@@ -973,18 +966,42 @@ section{padding:var(--section-py) 0;}
   .ft-bottom-in{grid-template-columns:1fr;justify-items:center;gap:14px;padding:22px 28px;}
   .ft-feather{justify-self:center;height:72px;}
   .ft-made{justify-self:center;}
-  /* The legal line wraps here, and a hairline left at the end of a wrapped row
-     reads as a stray mark, so the gaps carry the separation instead. */
-  .ft-legal{gap:12px 22px;}
-  .ft-sep{display:none;}
-  .ft-legal a{display:inline-flex;align-items:center;min-height:44px;}
 }
-@media(max-width:640px){.ft-made{padding:12px 2px;}.ft-legal a{padding:12px 6px;margin:-12px -6px;}}
+@media(max-width:640px){.ft-made{padding:12px 2px;}}
 @media(max-width:1080px){.ft-cols{grid-template-columns:repeat(3,1fr);}.ft-follow{border-left:0;padding-left:0;}}
-@media(max-width:640px){.ft-cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;}
-  /* Four forty-four tap targets will not sit in one 154px row, and letting them
-     wrap left the fourth icon alone underneath. Two by two fills the column. */
-  .ft-socials{display:grid;grid-template-columns:repeat(2,44px);gap:6px;justify-content:start;}}
+@media(max-width:640px){
+  /* Dense packing lets the two short columns share a row while the two whose
+     labels would break mid-phrase take the full width, without moving any
+     column out of the order it is written in. */
+  .ft-cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;grid-auto-flow:row dense;}
+  .ft-wide{grid-column:1 / -1;}
+  /* Legal and Follow Us read as a label and then its items, so on a phone each
+     one takes the whole row and turns its list sideways. When label and items
+     cannot share a line the items move down as a single block, which keeps both
+     links, or all four icons, on one line instead of stranding the last. */
+  .ft-row{grid-column:1 / -1;display:flex;align-items:center;flex-wrap:wrap;gap:12px 18px;}
+  .ft-row h4{margin:0;}
+  .ft-row ul{flex-direction:row;flex-wrap:wrap;gap:12px 18px;}
+  /* Sideways links are tapped, not read past, so they get the same hit box the
+     rest of the site uses: padding grows it, the matching negative margin puts
+     the type back exactly where it was. */
+  .ft-row ul a{padding:14px 8px;margin:-14px -8px;}
+  /* The crest leads, with the name, the year and the credit stacked beside it,
+     each on its own line. As one string the line needs some 450px, which no
+     phone has, and letting it wrap broke the name mid-phrase. */
+  .ft-bottom-in{grid-template-columns:auto 1fr;align-items:center;gap:14px 16px;padding:20px 24px;}
+  .ft-feather{grid-row:1 / span 2;justify-self:start;height:52px;}
+  .ft-legal{justify-self:start;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;}
+  .ft-made{justify-self:start;}
+}
+@media(max-width:360px){
+  /* Eleven pixels at .12em puts the 31-character name past what a 320px screen
+     has left once the crest has its box, so the tracking gives way first and the
+     name stays whole. */
+  .ft-bottom-in{padding:20px;gap:12px;}
+  .ft-feather{height:44px;}
+  .ft-copy{letter-spacing:.06em;}
+}
 
 /* ---------- Misc utility ---------- */
 .text-center{text-align:center;}
@@ -1342,13 +1359,30 @@ section{padding:var(--section-py) 0;}
 .hx-retry{border:none;border-radius:99px;padding:11px 26px;font-weight:700;font-size:calc(14px * var(--ts,1));color:var(--ink-on-gold);background:var(--gold-grad);cursor:pointer;}
 .hx-cc-note{position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:6;margin:0;padding:8px 16px;border-radius:99px;background:rgba(18,10,36,.9);border:1px solid rgba(232,185,95,.4);color:var(--color-champagne-gold);font-size:calc(13px * var(--ts,1));white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis;}
 @media(max-width:640px){
-  .hx-player{border-radius:14px;}
-  .hx-controls{padding:20px 10px 8px;}
-  .hx-btn{width:34px;height:34px;}
+  /* The films are 640x360, so the widest uncropped picture a phone can show is
+     the whole screen; the band's 28px of page padding was costing 16% of it.
+     Scoped to this band: the same player also lives in a course dialog, where
+     bleeding to the viewport would put it outside the panel. */
+  .kids-meditation .hx-player{margin-left:-28px;margin-right:-28px;width:calc(100% + 56px);border-radius:0;border-left:0;border-right:0;}
+  .hx-controls{padding:26px 14px 10px;}
+  .hx-btn{width:44px;height:44px;}
+  .hx-cc{width:auto;height:44px;padding:0 14px;}
+  .hx-seek-wrap,.hx-seek{height:26px;}
+  .hx-seek::-webkit-slider-thumb{width:18px;height:18px;margin-top:-6.5px;}
+  .hx-seek::-moz-range-thumb{width:18px;height:18px;}
   .hx-time{display:none;}
   .hx-volume-range{display:none;}
-  .hx-big-play{width:64px;height:64px;}
-  .hx-cue{bottom:64px;}
+  .hx-big-play{width:76px;height:76px;}
+  .hx-cue{bottom:74px;}
+}
+@media(max-width:360px){
+  /* The dialog panel is inset from the viewport, so at 320 six 44px buttons
+     cannot share one row. Wrapping keeps every target full size rather than
+     shrinking them back under the tap minimum. */
+  .cd-video .hx-bar{flex-wrap:wrap;row-gap:6px;}
+  /* The full-bleed film bar has the same six buttons on one row and only the
+     screen to hold them, so it buys back the 4px it loses with less padding. */
+  .kids-meditation .hx-controls{padding-left:10px;padding-right:10px;}
 }
 @media (prefers-reduced-motion:reduce){
   .hx-controls,.hx-big-play,.hx-volume-range{transition:none;}
@@ -1391,13 +1425,13 @@ section{padding:var(--section-py) 0;}
 @media(max-width:640px){
   .author-card{padding:22px;}
   .audio-card{padding:16px 16px 14px;}
-  .audio-card-btn{width:40px;height:40px;}
   .audio-card-copy h3{font-size:calc(18px * var(--ts-h,1));}
   .book-quote{font-size:calc(19px * var(--ts-h,1));padding-left:16px;}
-  /* A full-width 2:3 cover would tower on a phone, so the card turns sideways. */
-  .book-card{flex-direction:row;align-items:stretch;}
-  .book-card-cover{flex:0 0 40%;aspect-ratio:auto;}
-  .book-card-body{padding:20px 20px 22px;}
+  /* He wants the cover above the words, the way a book is held. The sideways
+     card letterboxed the cover inside a column of empty lavender. */
+  .book-card{flex-direction:column;align-items:stretch;}
+  .book-card-cover{flex:none;width:min(70%,260px);margin:22px auto 0;aspect-ratio:2/3;}
+  .book-card-body{padding:16px 20px 22px;}
   .book-card h3{font-size:calc(22px * var(--ts-h,1));}
 }
 
@@ -3194,6 +3228,7 @@ img.touch-f-ico{width:16px;height:16px;object-fit:contain;}
   padding:11px 24px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(248,245,239,0.92);
 }
 .wc2-when svg{color:var(--color-champagne-gold);flex:0 0 auto;}
+.wc2-when-day{display:inline-flex;align-items:center;gap:10px;}
 .wc2-when i{width:1px;height:16px;background:rgba(248,245,239,0.35);}
 
 .wc2-benefits{
@@ -4147,4 +4182,74 @@ img.touch-f-ico{width:16px;height:16px;object-fit:contain;}
   .nav-wrap{padding:14px 18px;}
   .brand{gap:9px;}
   .nav-actions .btn-gold.btn-sm{padding:11px 16px;}
+}
+
+/* ---------- 2026-12-07: the phone pass he asked for ----------
+   Six things from his own handset: the header pill blooming across the wordmark,
+   the three book names scrolling sideways, the Explore The Book label painted gold
+   on gold, the arrows-and-dots row repeating the tabs that already sit above it,
+   the call date wrapping into three uneven lines inside its pill, and the login and
+   sign-up photograph taking the whole screen before the form appears. Every rule is
+   inside a phone-width query, so the tablet and desktop pages are the ones that shipped. */
+@media (max-width:760px){
+  /* Three names, one line, no scrolling: the chips share the width and the name
+     breaks onto a second line rather than being pushed off the edge. */
+  .bs-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));flex-wrap:initial;
+    overflow:visible;gap:8px;max-width:520px;padding:0 16px;margin:0 auto 30px;}
+  .bs-tabs .bs-tab{width:100%;justify-content:center;padding:9px 7px;border-radius:14px;
+    font-size:11px;line-height:1.22;white-space:normal;text-align:center;}
+  /* The row of dots and arrows is the same control as the names above it, and he
+     wants one of them gone. The names stay because they say what each card is. */
+  .bs-nav{display:none;}
+  .bs-cta,.bs-cta-ico{color:var(--ink-on-gold);}
+  .bs-cta{font-size:13.5px;box-shadow:0 10px 24px rgba(201,151,62,.3);}
+  /* A 30px gold bloom around the pill reaches back over the wordmark on a narrow
+     phone. The button keeps its lift, the glow loses its reach. */
+  .nav-actions .btn-gold{box-shadow:0 6px 16px rgba(232,185,95,.26);}
+}
+@media (max-width:620px){
+  .wc2-micro{font-size:11px;letter-spacing:.14em;}
+  /* Date, the hour it is held at, and the visitor's own reading of it: three
+     centred lines instead of one pill that breaks wherever it happens to fit. */
+  .wc2-when{display:grid;justify-items:center;gap:6px;width:auto;max-width:100%;
+    border-radius:18px;padding:14px 16px;letter-spacing:.12em;}
+  .wc2-when b,.wc2-when span,.wc2-when em{text-align:center;}
+  .wc2-when em{font-style:normal;font-size:11px;letter-spacing:.1em;color:rgba(248,245,239,.7);}
+  .wc2-benefits li+li,.wc2-benefits li:nth-child(n+3){border-top:0;border-left:0;}
+}
+@media (max-width:360px){
+  /* The narrowest handsets: the tracking is what makes "WEDNESDAY, DECEMBER 9"
+     break, so the line loses letterspacing before it loses its icon. */
+  .wc2-when{font-size:10.5px;letter-spacing:.06em;padding:13px 12px;}
+  .wc2-when-day{gap:8px;}
+}
+@media (max-width:640px){
+  /* The related-journey cards put their number and title at the top of a short
+     card, exactly where the frosted circle sits, so on a phone the circle hid
+     "02" and part of the name. The number carries the same information. */
+  .journey-card-icon{display:none;}
+}
+@media (max-width:640px){
+  .au-hero-img,.au-hero::after{display:none;}
+  .au-grid{gap:22px;padding:18px 18px 34px;}
+  .au-hero{padding-top:62px;}
+  .au-brand{top:16px;gap:10px;}
+  .au-brand img{height:40px;}
+  .au-eyebrow{font-size:10.5px;letter-spacing:.26em;}
+  .au-title{margin-top:12px;font-size:calc(clamp(30px,8.6vw,40px) * var(--ts-h,1));}
+  .au-lead{margin-top:12px;font-size:14.5px;line-height:1.6;}
+  .au-card{padding:24px 18px 26px;border-radius:22px;}
+  .au-badge{width:46px;height:46px;}
+  /* Three equal tiles: with the label allowed beside its icon, the widest name
+     pushed the others onto two lines and the row stopped matching itself. */
+  .au-methods button{flex-direction:column;gap:7px;}
+  .au-card-title{font-size:calc(clamp(24px,6.6vw,30px) * var(--ts-h,1));}
+}
+@media (max-width:420px){
+  .nav-wrap{padding:12px 14px;}
+  .brand{gap:8px;flex:0 1 auto;min-width:0;}
+  .brand-crest,.brand-logo{height:34px;}
+  .brand-logo{max-width:100%;}
+  .nav-actions{gap:6px;}
+  .nav-actions .btn-gold.btn-sm{padding:11px 14px;font-size:12.5px;}
 }

@@ -17,6 +17,9 @@ const COLS = [
   },
   {
     head: 'Programs',
+    // Two of the four labels are long enough to break mid-phrase inside a
+    // half-width phone column, so these two columns take the whole row.
+    wide: true,
     links: [
       { to: '/courses', label: 'All Courses' },
       { to: '/course/accelerator', label: 'Consciousness Accelerator' },
@@ -34,6 +37,7 @@ const COLS = [
   },
   {
     head: 'Connect',
+    wide: true,
     links: [
       { to: '/connect', label: 'Contact Us' },
       { to: '/wisdom-call', label: 'Wednesday Wisdom Class' },
@@ -43,6 +47,8 @@ const COLS = [
   },
   {
     head: 'Legal',
+    // The one place these two links appear: the bottom bar used to repeat them.
+    row: true,
     links: [
       { to: '/privacy', label: 'Privacy Policy' },
       { to: '/terms', label: 'Terms of Service' },
@@ -55,7 +61,7 @@ export default function Footer() {
     <footer className="site-footer">
       <div className="ft-cols">
         {COLS.map((col) => (
-          <div key={col.head} className="ft-col">
+          <div key={col.head} className={`ft-col${col.row ? ' ft-row' : ''}${col.wide ? ' ft-wide' : ''}`}>
             <h4>{col.head}</h4>
             <ul>
               {col.links.map((l) => (
@@ -73,7 +79,7 @@ export default function Footer() {
           </div>
         ))}
 
-        <div className="ft-col ft-follow">
+        <div className="ft-col ft-follow ft-row">
           <h4>Follow Us</h4>
           <div className="ft-socials">
             {site.socials.map((s) => (
@@ -96,11 +102,8 @@ export default function Footer() {
         <div className="ft-bottom-in">
           <img className="ft-feather" src={site.crest} alt="" width="288" height="288" loading="lazy" decoding="async" />
           <div className="ft-legal">
-            <span className="ft-copy">{site.name} &copy; {new Date().getFullYear()} (copyright)</span>
-            <span className="ft-sep" aria-hidden="true" />
-            <Link to="/privacy">Privacy Policy</Link>
-            <span className="ft-sep" aria-hidden="true" />
-            <Link to="/terms">Terms &amp; Conditions</Link>
+            <span className="ft-copy">{site.name}</span>
+            <span className="ft-copy">&copy; {new Date().getFullYear()} (copyright)</span>
           </div>
           <a className="ft-made" href="https://vaibhavbuilds.space/" target="_blank" rel="noreferrer">
             Developed by Vaibhav

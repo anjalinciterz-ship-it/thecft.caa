@@ -101,7 +101,10 @@ export default function HlsVideoPlayer({ src, poster, title, guid, autoPlay }) {
   useEffect(() => attach(), [attach]);
 
   useEffect(() => {
-    const onFs = () => setFullscreen(Boolean(document.fullscreenElement));
+    const onFs = () => {
+      setFullscreen(Boolean(document.fullscreenElement));
+      if (!document.fullscreenElement) window.screen?.orientation?.unlock?.();
+    };
     document.addEventListener('fullscreenchange', onFs);
     return () => document.removeEventListener('fullscreenchange', onFs);
   }, []);
@@ -109,6 +112,10 @@ export default function HlsVideoPlayer({ src, poster, title, guid, autoPlay }) {
   const revealControls = useCallback(() => {
     setControlsVisible(true);
     window.clearTimeout(hideTimer.current);
+    // On a phone the only gesture that brings the controls back is a tap on the
+    // frame, and that same tap toggles playback, so hiding them strands the
+    // viewer: every attempt to reach fullscreen costs a pause. They stay up.
+    if (window.matchMedia?.('(hover: none)').matches) return;
     hideTimer.current = window.setTimeout(() => {
       const v = videoRef.current;
       if (v && !v.paused && !v.ended) setControlsVisible(false);
@@ -183,9 +190,23 @@ export default function HlsVideoPlayer({ src, poster, title, guid, autoPlay }) {
 
   const toggleFullscreen = () => {
     const el = frameRef.current;
+    const video = videoRef.current;
     if (!el) return;
-    if (document.fullscreenElement) document.exitFullscreen?.();
-    else el.requestFullscreen?.().catch(() => {});
+    if (video?.webkitDisplayingFullscreen) { video.webkitExitFullscreen?.(); return; }
+    if (document.fullscreenElement) { document.exitFullscreen?.(); return; }
+    if (el.requestFullscreen) {
+      el.requestFullscreen().then(() => {
+        // Chrome only turns the screen for a native <video> in fullscreen. Asked
+        // politely here, a landscape film gets the long edge of the phone instead
+        // of a portrait column of black. Desktop rejects it and we ignore that.
+        const orientation = window.screen?.orientation;
+        if (orientation?.lock) orientation.lock('landscape').catch(() => {});
+      }).catch(() => {});
+      return;
+    }
+    // iOS Safari refuses fullscreen for an ordinary element and grants it only to
+    // the <video>, so the button would otherwise do nothing on an iPhone.
+    video?.webkitEnterFullscreen?.();
   };
 
   const onTimeUpdate = () => {

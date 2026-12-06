@@ -330,3 +330,108 @@
   .db-app.db-night section.db-panel{padding:17px}
   .db-app.db-night .db-visit{min-width:44px;justify-content:center}
 }
+/* ---------- 2026-12-05: the phone navigation ----------
+   Below 651px the four topbar labels retire into a side drawer opened by a
+   three-line button. Above it nothing changes: the drawer, its backdrop and the
+   button are all switched off, so the tablet and desktop topbar is exactly the
+   one that shipped. */
+@media(min-width:651px){:is(.db-menu-toggle,.db-sidebar,.db-drawer-backdrop){display:none}}
+@media(max-width:650px){
+  .db-topbar{display:flex;flex-wrap:nowrap;align-items:center;height:auto;min-height:66px;gap:9px;padding:10px 14px}
+  .db-nav{display:none}
+  .db-menu-toggle{display:inline-flex;flex:none;width:42px;height:42px;padding:0;justify-content:center;border:1px solid var(--db-line);border-radius:12px;background:var(--db-inset-soft);color:var(--db-ink)}
+  .db-menu-toggle:hover,.db-menu-toggle:focus-visible{background:var(--db-gold-hover);border-color:var(--db-gold-line);color:var(--db-gold-text)}
+  .db-brand{flex:none;gap:9px}
+  .db-brand>a{width:120px}
+  .db-brand img{max-height:38px}
+  .db-topbar-actions{margin-left:auto;flex:none;gap:7px;justify-content:flex-end}
+  .db-visit{display:none}
+  .db-profile{flex:none}
+  .db-profile-trigger{min-width:0}
+  /* The name moves into the drawer header; the avatar alone opens the account menu. */
+  .db-profile-trigger>span:not(.db-avatar){display:none}
+  .db-main{min-height:calc(100vh - 66px)}
+  .db-sidebar{top:0;bottom:0;left:0;width:min(85vw,318px);padding:16px 15px 24px;background:var(--db-topbar);backdrop-filter:blur(22px);border-right:1px solid var(--db-line);box-shadow:22px 0 48px rgba(0,0,0,.45);visibility:hidden;transform:translateX(-100%);transition:transform .24s ease,visibility .24s ease}
+  .db-sidebar.is-open{transform:translateX(0);visibility:visible}
+  .db-drawer-heading{margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--db-line-soft)}
+  .db-drawer-heading img{width:172px;max-height:52px}
+  .db-drawer-you{display:flex;align-items:center;gap:11px;margin:0 2px 16px}
+  .db-drawer-you>img,.db-drawer-you .db-avatar{width:40px;height:40px;flex:none;border-radius:50%;border:1px solid var(--db-gold-line);object-fit:cover}
+  .db-drawer-you>div{min-width:0}
+  .db-drawer-you strong{display:block;font-size:13px;color:var(--db-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .db-drawer-you span{display:block;font-size:11px;color:var(--db-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .db-sidebar nav>a{gap:14px;min-height:46px;font-size:13px}
+  .db-drawer-account{margin-top:16px;padding-top:14px;border-top:1px solid var(--db-line-soft)}
+  .db-drawer-account>a{color:var(--db-muted);min-height:44px;font-size:12px}
+  .db-drawer-account>a.active,.db-drawer-account>a:hover{color:var(--db-ink)}
+  .db-support.db-panel{margin:22px 0 16px}
+  .db-sidebar-visit{display:flex;width:100%;border:0;background:none;cursor:pointer;font:inherit;text-align:left;min-height:44px}
+  .db-sidebar-visit:disabled{opacity:.6}
+  .db-drawer-backdrop{background:rgba(6,2,16,.62)}
+}
+/* The narrowest phones. The crest stays, but the wordmark and the name give way
+   so the row never has to shrink itself into a column. */
+@media(max-width:400px){
+  .db-topbar{gap:7px;padding:10px 12px}
+  .db-crest{height:32px;border-radius:10px}
+  .db-brand{gap:7px}
+  .db-brand>a{width:98px}
+  .db-brand img{max-height:32px}
+  .db-profile-trigger>span:not(.db-avatar){display:none}
+}
+
+/* ==========================================================
+   2026-12-07 THE PHONE PASS
+   The five surfaces named on a phone: the Member Space hero, the lesson video,
+   the course and event grids, the dashboard footer and the hero photograph.
+   The player used to carry its own look as inline styles, which no media query
+   can reach, so those styles live here now and are re-cut at phone width below.
+   Desktop keeps the numbers it had.
+========================================================== */
+.cp-frame{position:relative;aspect-ratio:16/9;width:100%;background:#120a24;border:1px solid #e8b95f;border-radius:12px;overflow:hidden}
+.cp-controls{position:absolute;top:0;left:0;right:0;z-index:3;padding:12px 16px;background:linear-gradient(to bottom,rgba(18,10,36,.9) 0%,rgba(18,10,36,.55) 60%,transparent 100%);display:flex;flex-wrap:wrap;gap:10px;align-items:center;pointer-events:none}
+.cp-ctl{pointer-events:auto;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;padding:10px 18px;border-radius:24px;cursor:pointer;font-size:14px;font-weight:500;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.cp-ctl-gold{background:linear-gradient(98deg,#fbe7bc 0%,#e8b95f 42%,#ce9c42 100%);border-color:#e8b95f;color:#120a24;font-weight:700}
+
+@media(max-width:650px){
+  /* The signpost is a landscape photograph whose only legible detail is a row of
+     painted planks. At this width it arrived as a hard-edged rectangle sitting on
+     top of the buttons, so it is dropped and the copy takes the whole card. */
+  .db-app .db-hero-art{display:none}
+  .db-app .db-hero-copy{width:100%;max-width:none;padding:28px 22px 30px}
+  .db-app .db-hero h1{font-size:40px;max-width:100%}
+  .db-app .db-hero-tag{font-size:20px}
+  .db-app .db-hero-lead{font-size:15px;max-width:100%}
+
+  /* One program per row. At two columns the banner artwork measured 175px, which
+     is not enough to read a title printed inside the picture, and every course
+     name broke into three or four lines. This grid also carries the event cards
+     and the call cards, which wrapped the same way. */
+  .db-app .db-grid{grid-template-columns:1fr}
+
+  /* The lesson video was losing 59px on each side to three paddings stacked deep
+     (content, panel, container), so a 16:9 frame came out 268px wide on a 390px
+     screen while its overlay controls kept their desktop size and covered most of
+     the picture. The frame now spans the viewport and the controls shrink to fit
+     across it in one row. */
+  .db-app .cq-player{padding:18px 0 0}
+  .db-app .cq-player .player-shell{padding:0}
+  .db-app .cp-frame{margin-left:calc(50% - 50vw);width:100vw;border-radius:0;border-left:0;border-right:0}
+  .db-app .cp-controls{gap:6px;padding:8px}
+  .db-app .cp-ctl{padding:6px 10px;font-size:11px;min-height:44px;border-radius:18px}
+  /* A lesson with no published description still reserved its stack gap, which
+     showed as a band of empty panel above the player. */
+  .db-app .db-stack>p:empty{display:none}
+
+  /* The footer is one row on a desktop and cannot be one on a phone: crest,
+     wordmark, a three-part copyright sentence and three links do not share 390px,
+     and the sentence wrapped mid-phrase. It becomes three left-aligned rows, and
+     the sentence breaks at its own separators so every line stays whole. */
+  .db-app .db-footer{display:grid;grid-template-columns:1fr;justify-items:start;gap:14px;padding:22px 16px;text-align:left}
+  .db-app .db-footer-brand{gap:10px}
+  .db-app .db-footer-links{gap:2px;margin:0 -6px}
+  .db-app .db-footer>.db-footer-legal{flex:none;max-width:none;margin:0;line-height:1.6;text-align:left}
+  .db-app .db-fline{display:block}
+  .db-app .db-fsep{display:none}
+  .db-app .db-footer>.db-footer-legal a{padding:14px 6px;margin:-14px -6px}
+}

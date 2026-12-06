@@ -328,7 +328,6 @@ export default function CoursePlayer({ courseId, initialLessonId, initialLessons
   }
   const lessonOptions = (items) => items.map((lesson) => <option key={lesson.id} value={lesson.id} disabled={!lesson.hasVideo || lesson.locked}>{lesson.title}{!lesson.hasVideo ? ', no video attached' : ''}</option>);
   const marks = [{ top: '12%', left: '5%' }, { top: '12%', right: '5%' }, { bottom: '18%', right: '5%' }, { bottom: '18%', left: '5%' }];
-  const controlButtonStyle = { background: 'rgba(255,255,255,0.1)', border: '1px solid rgba(255,255,255,0.2)', color: '#fff', padding: '10px 18px', borderRadius: 24, cursor: 'pointer', fontSize: 14, fontWeight: 500, backdropFilter: 'blur(8px)', pointerEvents: 'auto' };
 
   const skipBackward = () => {
     const player = playerRef.current;
@@ -391,19 +390,19 @@ export default function CoursePlayer({ courseId, initialLessonId, initialLessons
                 </select>
               </label>
             ) : <p>No lessons have been published yet.</p>}
-            <div ref={frame} style={{ position: 'relative', aspectRatio: '16 / 9', width: '100%', background: '#120a24', border: '1px solid #e8b95f', borderRadius: 12, overflow: 'hidden' }}>
+            <div ref={frame} className="cp-frame">
               {playback ? (
                 <>
                   <iframe ref={iframe} title={selected?.title || 'Course video'} src={playback.playbackUrl} allow="autoplay; encrypted-media; fullscreen" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', border: 0 }} />
                   {playback.watermark.enabled && <span aria-hidden="true" style={{ position: 'absolute', ...marks[position], maxWidth: '85%', pointerEvents: 'none', zIndex: 2, color: '#fff', background: '#120a24', padding: '4px 8px', opacity: playback.watermark.opacity, fontSize: 'clamp(10px, 1.3vw, 16px)' }}>{playback.watermark.text}</span>}
                   {ccEnabled && activeCue && <div style={{ position: 'absolute', bottom: 64, left: 0, right: 0, zIndex: 2, display: 'flex', justifyContent: 'center', padding: '0 16px', pointerEvents: 'none' }}><span style={{ background: 'rgba(18,10,36,0.85)', color: '#fff', padding: '6px 14px', borderRadius: 8, fontSize: 'clamp(14px, 2vw, 20px)', lineHeight: 1.4, textAlign: 'center', maxWidth: '92%', whiteSpace: 'pre-wrap' }}>{activeCue}</span></div>}
-                  <div style={{ position: 'absolute', top: 0, left: 0, right: 0, zIndex: 3, padding: '12px 16px', background: 'linear-gradient(to bottom, rgba(18,10,36,0.9) 0%, rgba(18,10,36,0.55) 60%, transparent 100%)', display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center', pointerEvents: 'none' }}>
-                    <button type="button" onClick={() => { setDismissed(true); autoStartFor.current = ''; setPlayback(null); }} style={controlButtonStyle}>Close video</button>
-                    {autoplayMuted && <button type="button" onClick={unmute} title="Turn the sound on" style={{ ...controlButtonStyle, background: 'linear-gradient(98deg,#fbe7bc 0%,#e8b95f 42%,#ce9c42 100%)', border: '1px solid #e8b95f', color: '#120a24', fontWeight: 700 }}>🔊 Unmute</button>}
-                    <button type="button" onClick={skipBackward} title="Skip back 10 seconds" style={controlButtonStyle}>⏪ 10s</button>
-                    <button type="button" onClick={skipForward} title="Skip forward 10 seconds" style={controlButtonStyle}>10s ⏩</button>
-                    <button type="button" onClick={toggleCC} title="Toggle English captions" aria-pressed={ccEnabled} style={controlButtonStyle}>CC {ccEnabled ? 'ON' : 'OFF'}</button>
-                    <button type="button" onClick={toggleFullscreen} title="Toggle fullscreen" style={controlButtonStyle}>⛶ Fullscreen</button>
+                  <div className="cp-controls">
+                    <button type="button" onClick={() => { setDismissed(true); autoStartFor.current = ''; setPlayback(null); }} className="cp-ctl">Close video</button>
+                    {autoplayMuted && <button type="button" onClick={unmute} title="Turn the sound on" className="cp-ctl cp-ctl-gold">🔊 Unmute</button>}
+                    <button type="button" onClick={skipBackward} title="Skip back 10 seconds" className="cp-ctl">⏪ 10s</button>
+                    <button type="button" onClick={skipForward} title="Skip forward 10 seconds" className="cp-ctl">10s ⏩</button>
+                    <button type="button" onClick={toggleCC} title="Toggle English captions" aria-pressed={ccEnabled} className="cp-ctl">CC {ccEnabled ? 'ON' : 'OFF'}</button>
+                    <button type="button" onClick={toggleFullscreen} title="Toggle fullscreen" className="cp-ctl">⛶ Fullscreen</button>
                   </div>
                 </>
               ) : (

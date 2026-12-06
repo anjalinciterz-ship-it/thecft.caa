@@ -237,8 +237,8 @@ const signIn = async (email, password) => {
   const p = await ctx.newPage();
   await p.goto(`${WEB}/login?next=%2Fdashboard`, { waitUntil: 'domcontentloaded' });
   await p.getByRole('button', { name: 'Password' }).click();
-  await p.getByLabel('Email, mobile number or username').fill(email);
-  await p.getByLabel('Password', { exact: true }).fill(password);
+  await p.locator('#au-identifier').fill(email);
+  await p.locator('#au-password').fill(password);
   await p.getByRole('button', { name: 'Sign In' }).click();
   await p.waitForURL(/\/dashboard|\/admin/, { timeout: 25000 }).catch(() => {});
   const state = await ctx.storageState();

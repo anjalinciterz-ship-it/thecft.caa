@@ -29,11 +29,12 @@ const accountLinks = [
 ];
 
 // 2026-11-06 comps: four labels in the topbar. Home is added at render because it
-// points at whichever of the two home pages applies to the member.
+// points at whichever of the two home pages applies to the member. The third field
+// is the icon the phone drawer shows beside the same label.
 const navLinks = [
-  ['courses', 'My Learning'],
-  ['explore', 'Explore Programs'],
-  ['calls', 'Events'],
+  ['courses', 'My Learning', 'book'],
+  ['explore', 'Explore Programs', 'grid'],
+  ['calls', 'Events', 'calendar'],
 ];
 
 function SectionTitle({ title, to, link = 'View all' }) {
@@ -154,12 +155,12 @@ export default function Dashboard() {
   const { user, loading, authError, refreshSession, logout } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
-  // const [drawer, setDrawer] = useState(false); // parked with the sidebar below
+  const [drawer, setDrawer] = useState(false);
   const [account, setAccount] = useState(false);
   const [logoutError, setLogoutError] = useState('');
   const [loggingOut, setLoggingOut] = useState(false);
-  // const sidebar = useRef(null);
-  // const menuButton = useRef(null);
+  const sidebar = useRef(null);
+  const menuButton = useRef(null);
   const profile = useRef(null);
   const notifications = useDashboardResource(user ? '/student/notifications?limit=1' : null);
   // The library is fetched here because both the nav and the index redirect need
@@ -169,7 +170,7 @@ export default function Dashboard() {
   const homePath = library.data && !enrolledCount ? '/dashboard/welcome' : '/dashboard';
   usePageMeta({ title: 'Your Dashboard · The Centre for Transformation', description: 'Your personal space to learn, connect and grow.', path: '/dashboard' });
 
-  useEffect(() => { setAccount(false); }, [location.pathname, location.search]);
+  useEffect(() => { setAccount(false); setDrawer(false); }, [location.pathname, location.search]);
   useEffect(() => {
     window.addEventListener('cft:notifications-changed', notifications.reload);
     return () => window.removeEventListener('cft:notifications-changed', notifications.reload);
@@ -181,29 +182,31 @@ export default function Dashboard() {
     document.addEventListener('keydown', close);
     return () => { document.removeEventListener('pointerdown', close); document.removeEventListener('keydown', close); };
   }, [account]);
-  // Parked 2026-11-05 with the side navigation: the drawer focus trap and scroll lock.
-  // useEffect(() => {
-  //   if (!drawer) return undefined;
-  //   const previous = document.body.style.overflow;
-  //   document.body.style.overflow = 'hidden';
-  //   const items = () => [...sidebar.current.querySelectorAll('button, a[href]')].filter((element) => element.getClientRects().length);
-  //   // Everything outside the drawer is inert, so focus that lands on <body> or on
-  //   // the panel itself has nowhere to tab to; the panel is the fallback target.
-  //   (items()[0] || sidebar.current).focus();
-  //   const trap = (event) => {
-  //     if (event.key === 'Escape') { event.preventDefault(); setDrawer(false); }
-  //     if (event.key === 'Tab') {
-  //       const nodes = items();
-  //       if (!nodes.includes(document.activeElement)) { event.preventDefault(); (nodes[event.shiftKey ? nodes.length - 1 : 0] || sidebar.current).focus(); return; }
-  //       if (event.shiftKey && document.activeElement === nodes[0]) { event.preventDefault(); nodes.at(-1)?.focus(); }
-  //       else if (!event.shiftKey && document.activeElement === nodes.at(-1)) { event.preventDefault(); nodes[0]?.focus(); }
-  //     }
-  //   };
-  //   const resize = () => { if (window.innerWidth > 900) setDrawer(false); };
-  //   document.addEventListener('keydown', trap);
-  //   window.addEventListener('resize', resize);
-  //   return () => { document.body.style.overflow = previous; document.removeEventListener('keydown', trap); window.removeEventListener('resize', resize); menuButton.current?.focus(); };
-  // }, [drawer]);
+  // The drawer is the phone navigation: focus trapped inside it while it is open,
+  // the page behind it locked, and the topbar button reclaimed on close. It shuts
+  // itself at 651px because above that the four labels are back in the topbar.
+  useEffect(() => {
+    if (!drawer) return undefined;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const items = () => [...sidebar.current.querySelectorAll('button, a[href]')].filter((element) => element.getClientRects().length);
+    // Everything outside the drawer is inert, so focus that lands on <body> or on
+    // the panel itself has nowhere to tab to; the panel is the fallback target.
+    (items()[0] || sidebar.current).focus();
+    const trap = (event) => {
+      if (event.key === 'Escape') { event.preventDefault(); setDrawer(false); }
+      if (event.key === 'Tab') {
+        const nodes = items();
+        if (!nodes.includes(document.activeElement)) { event.preventDefault(); (nodes[event.shiftKey ? nodes.length - 1 : 0] || sidebar.current).focus(); return; }
+        if (event.shiftKey && document.activeElement === nodes[0]) { event.preventDefault(); nodes.at(-1)?.focus(); }
+        else if (!event.shiftKey && document.activeElement === nodes.at(-1)) { event.preventDefault(); nodes[0]?.focus(); }
+      }
+    };
+    const resize = () => { if (window.innerWidth > 650) setDrawer(false); };
+    document.addEventListener('keydown', trap);
+    window.addEventListener('resize', resize);
+    return () => { document.body.style.overflow = previous; document.removeEventListener('keydown', trap); window.removeEventListener('resize', resize); menuButton.current?.focus(); };
+  }, [drawer]);
 
   const signInPath = `/login?next=${encodeURIComponent(location.pathname + location.search)}`;
   if (!user && loading) return <div className="db-app db-auth-gate"><span className="db-spinner" /><p role="status">Opening your dashboard…</p></div>;
@@ -224,6 +227,7 @@ export default function Dashboard() {
   return <div className="db-app db-night">
     <a className="db-skip" href="#dashboard-content">Skip to dashboard content</a>
     <header className="db-topbar">
+      <button className="db-icon-button db-menu-toggle" ref={menuButton} onClick={() => setDrawer(true)} aria-expanded={drawer} aria-controls="dashboard-navigation" aria-label="Open navigation"><DashIcon name="menu" size={22} /></button>
       <div className="db-brand"><img className="db-crest" src={site.crest} alt="" aria-hidden="true" /><Link to="/dashboard" aria-label="CFT dashboard"><img src={site.logo} alt={site.name} /></Link></div>
       <nav className="db-nav" aria-label="Dashboard sections">
         <NavLink end to={homePath}>Home</NavLink>
@@ -234,11 +238,22 @@ export default function Dashboard() {
       */}
       <div className="db-topbar-actions"><Link className="db-visit" to="/"><DashIcon name="external" size={16} /><span>Visit Website</span></Link><Link className="db-icon-button db-notification" to="/dashboard/notifications" aria-label={`Notifications${notifications.data?.unread ? `, ${notifications.data.unread} unread` : ''}`}><DashIcon name="bell" size={23} />{notifications.data?.unread > 0 && <span className="db-notification-dot" />}</Link><div className="db-profile" ref={profile}><button className="db-profile-trigger" onClick={() => setAccount(!account)} aria-expanded={account} aria-controls="dashboard-account">{avatar ? <img src={avatar} alt="" /> : <span className="db-avatar"><DashIcon name="seeker" size={22} /></span>}<span>{user.name}</span><DashIcon name="chevron" size={14} /></button>{account && <div className="db-account-menu db-panel" id="dashboard-account"><strong>{user.name}</strong><span>{user.email}</span>{accountLinks.map(([path, icon, label]) => <Link key={path} to={`/dashboard/${path}`}><DashIcon name={icon} size={17} />{label}</Link>)}{['admin', 'content_manager'].includes(user.role) && <Link to="/admin"><DashIcon name="grid" size={17} />Administration</Link>}<Link to="/"><DashIcon name="external" size={17} />Visit website</Link><button disabled={loggingOut} onClick={signOut}><DashIcon name="logout" size={17} />{loggingOut ? 'Signing out…' : 'Sign out'}</button>{logoutError && <p role="alert" className="db-error">{logoutError}</p>}</div>}</div></div>
     </header>
-    {/* Parked 2026-11-05 — the side navigation and its support panel; My Program and
-    All Programs now live in the topbar.
     {drawer && <div className="db-drawer-backdrop" onClick={() => setDrawer(false)} aria-hidden="true" />}
-    <aside ref={sidebar} tabIndex={-1} className={`db-sidebar${drawer ? ' is-open' : ''}`} id="dashboard-navigation" {...(drawer ? { role: 'dialog', 'aria-modal': true, 'aria-label': 'Dashboard navigation' } : { 'aria-label': 'Dashboard navigation' })}><div className="db-drawer-heading"><img src={site.logo} alt="CFT" /><button className="db-icon-button" aria-label="Close navigation" onClick={() => setDrawer(false)}><DashIcon name="close" /></button></div><nav aria-label="Student navigation">{navigation.map(([path, icon, label]) => <NavLink key={path} end={!path} to={`/dashboard${path ? `/${path}` : ''}`}><DashIcon name={icon} size={23} /><span>{label}</span></NavLink>)}</nav><div className="db-support db-panel"><span className="db-icon-ring"><DashIcon name="lotus" size={29} /></span><h2>Need Support?</h2><p>We’re here for you.</p><a className="db-button-secondary" href={`mailto:${site.email}?subject=CFT%20member%20support`}>Contact support<DashIcon name="arrow" size={15} /></a></div><Link className="db-sidebar-visit" to="/"><DashIcon name="external" size={17} />Visit website</Link></aside>
-    */}
-    <div className="db-main"><div id="dashboard-content" tabIndex={-1} className="db-content"><Routes><Route index element={<DashboardHome library={library} />} /><Route path="welcome" element={<DashboardWelcome />} /><Route path="courses" element={<MyCourses />} /><Route path="courses/:slug" element={<DashboardCourse />} /><Route path="courses/:slug/lesson/:lessonId" element={<DashboardCourse />} /><Route path="library" element={<FreeBooks />} /><Route path="calls" element={<CallsAndBookings />} /><Route path="explore" element={<ExplorePrograms />} /><Route path="explore/:slug" element={<DashboardCourse />} /><Route path="live-classes" element={<LiveClasses />} /><Route path="bookings" element={<Bookings />} /><Route path="orders" element={<Orders />} /><Route path="certificates" element={<Certificates />} /><Route path="community/*" element={<Community />} /><Route path="wishlist" element={<Wishlist />} /><Route path="settings" element={<Settings />} /><Route path="notifications" element={<Notifications />} />{/* <Route path="search" element={<DashboardSearch />} /> — parked with the search bar */}<Route path="*" element={<div className="db-panel"><EmptyState title="This page isn’t in your dashboard" action={<Link className="db-button" to="/dashboard">Back to dashboard</Link>}>Use the navigation to find your learning space.</EmptyState></div>} /></Routes></div><footer className="db-footer"><div className="db-footer-brand"><img className="db-crest" src={site.crest} alt="" aria-hidden="true" /><Link to="/dashboard"><img src={site.logo} alt="The Centre for Transformation" /></Link></div><p className="db-footer-legal">{site.name} &copy; {new Date().getFullYear()} (copyright) <span aria-hidden="true">|</span> All rights reserved to {site.name} <span aria-hidden="true">|</span> <a className="db-made" href="https://vaibhavbuilds.space/" target="_blank" rel="noreferrer">Developed by Vaibhav</a></p><div className="db-footer-links"><Link to="/privacy">Privacy</Link><Link to="/terms">Terms</Link><a href={`mailto:${site.email}`}>Support</a></div></footer></div>
+    <aside ref={sidebar} tabIndex={-1} className={`db-sidebar${drawer ? ' is-open' : ''}`} id="dashboard-navigation" {...(drawer ? { role: 'dialog', 'aria-modal': true, 'aria-label': 'Dashboard navigation' } : { 'aria-label': 'Dashboard navigation' })}>
+      <div className="db-drawer-heading"><img src={site.logo} alt={site.name} /><button className="db-icon-button" aria-label="Close navigation" onClick={() => setDrawer(false)}><DashIcon name="close" /></button></div>
+      <div className="db-drawer-you">{avatar ? <img src={avatar} alt="" /> : <span className="db-avatar"><DashIcon name="seeker" size={22} /></span>}<div><strong>{user.name}</strong><span>{user.email}</span></div></div>
+      <nav aria-label="Student navigation">
+        <NavLink end to={homePath}><DashIcon name="home" size={21} /><span>Home</span></NavLink>
+        {navLinks.map(([path, label, icon]) => <NavLink key={path} to={`/dashboard/${path}`}><DashIcon name={icon} size={21} /><span>{label}</span></NavLink>)}
+      </nav>
+      <nav className="db-drawer-account" aria-label="Account navigation">
+        {accountLinks.map(([path, icon, label]) => <NavLink key={path} to={`/dashboard/${path}`}><DashIcon name={icon} size={21} /><span>{label}</span></NavLink>)}
+      </nav>
+      <Link className="db-sidebar-visit" to="/"><DashIcon name="external" size={17} />Visit website</Link>
+      <button className="db-sidebar-visit" disabled={loggingOut} onClick={signOut}><DashIcon name="logout" size={17} />{loggingOut ? 'Signing out…' : 'Sign out'}</button>
+      {logoutError && <p role="alert" className="db-error">{logoutError}</p>}
+      <div className="db-support db-panel"><span className="db-icon-ring"><DashIcon name="lotus" size={29} /></span><h2>Need Support?</h2><p>We’re here for you.</p><a className="db-button-secondary" href={`mailto:${site.email}?subject=CFT%20member%20support`}>Contact support<DashIcon name="arrow" size={15} /></a></div>
+    </aside>
+    <div className="db-main"><div id="dashboard-content" tabIndex={-1} className="db-content"><Routes><Route index element={<DashboardHome library={library} />} /><Route path="welcome" element={<DashboardWelcome />} /><Route path="courses" element={<MyCourses />} /><Route path="courses/:slug" element={<DashboardCourse />} /><Route path="courses/:slug/lesson/:lessonId" element={<DashboardCourse />} /><Route path="library" element={<FreeBooks />} /><Route path="calls" element={<CallsAndBookings />} /><Route path="explore" element={<ExplorePrograms />} /><Route path="explore/:slug" element={<DashboardCourse />} /><Route path="live-classes" element={<LiveClasses />} /><Route path="bookings" element={<Bookings />} /><Route path="orders" element={<Orders />} /><Route path="certificates" element={<Certificates />} /><Route path="community/*" element={<Community />} /><Route path="wishlist" element={<Wishlist />} /><Route path="settings" element={<Settings />} /><Route path="notifications" element={<Notifications />} />{/* <Route path="search" element={<DashboardSearch />} /> — parked with the search bar */}<Route path="*" element={<div className="db-panel"><EmptyState title="This page isn’t in your dashboard" action={<Link className="db-button" to="/dashboard">Back to dashboard</Link>}>Use the navigation to find your learning space.</EmptyState></div>} /></Routes></div><footer className="db-footer"><div className="db-footer-brand"><img className="db-crest" src={site.crest} alt="" aria-hidden="true" /><Link to="/dashboard"><img src={site.logo} alt="The Centre for Transformation" /></Link></div><p className="db-footer-legal"><span className="db-fline">{site.name} &copy; {new Date().getFullYear()} (copyright)</span>{' '}<span className="db-fsep" aria-hidden="true">|</span>{' '}<span className="db-fline">All rights reserved to {site.name}</span>{' '}<span className="db-fsep" aria-hidden="true">|</span>{' '}<span className="db-fline"><a className="db-made" href="https://vaibhavbuilds.space/" target="_blank" rel="noreferrer">Developed by Vaibhav</a></span></p><div className="db-footer-links"><Link to="/privacy">Privacy</Link><Link to="/terms">Terms</Link><a href={`mailto:${site.email}`}>Support</a></div></footer></div>
   </div>;
 }

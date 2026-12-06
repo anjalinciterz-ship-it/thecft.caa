@@ -67,6 +67,13 @@
   .cn-form,
   .fq-band,
   .cx-card,
+  /* The phone copy of the get-in-touch zone is full-bleed and paints itself
+     with the palette constant (global.css, max-width:760px), so it needs the
+     same night re-declaration or it stays paper under text that has already
+     flipped to ivory. */
+  .cx-grid,
+  .cx-props,
+  .cx-wave,
   .site-footer,
   .touch-pop,
   .cms-public-page,
@@ -92,6 +99,7 @@
   .wp-hero-art,
   .ab-tile,
   .book-card-cover,
+  .hx-player,
   .fac-talk-ico,
   .cms-video-stage
 ){
@@ -109,7 +117,6 @@
    repeat it. */
 [data-theme='dark'] .site-footer{color:#f8f5ef;border-top-color:rgba(255,255,255,.12);}
 [data-theme='dark'] :is(.ft-col a, .ft-socials a, .ft-brand-line){color:#f8f5ef;}
-[data-theme='dark'] .ft-sep{background:rgba(255,255,255,.2);}
 [data-theme='dark'] :is(.ft-made, .ft-made:hover, .ft-made:focus-visible){color:var(--color-champagne-gold);}
 
 /* Headings on paper were drawn in deep plum, which is the night itself here. */
