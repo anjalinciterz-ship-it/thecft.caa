@@ -142,6 +142,19 @@ export default function Header() {
               </NavLink>
             );
           })}
+          {/* On a phone the top bar has no room for a second account control, so
+              the drawer carries Log Out. CSS shows this only where the bar's own
+              button is hidden. */}
+          {isAuthed ? (
+            <button
+              type="button"
+              className="nav-logout"
+              onClick={handleLogout}
+              disabled={loggingOut || loading}
+            >
+              {loggingOut ? 'Logging Out…' : 'Log Out'}
+            </button>
+          ) : null}
         </nav>
 
         <div className="nav-actions">
@@ -152,7 +165,7 @@ export default function Header() {
               </Link>
               <button
                 type="button"
-                className="btn btn-ghost btn-sm"
+                className="btn btn-ghost btn-sm header-logout"
                 onClick={handleLogout}
                 disabled={loggingOut || loading}
               >

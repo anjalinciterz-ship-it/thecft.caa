@@ -20,7 +20,7 @@ export default function BookCard({ book }) {
       </div>
       <div className="book-card-body">
         <span className="num">{book.num}</span>
-        <h3>{book.title}</h3>
+        <h2>{book.title}</h2>
         <p className="by">Author: {book.author}</p>
         <p className="blurb">{book.blurb}</p>
         <div className="book-card-foot">

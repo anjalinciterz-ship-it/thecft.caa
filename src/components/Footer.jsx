@@ -62,7 +62,7 @@ export default function Footer() {
       <div className="ft-cols">
         {COLS.map((col) => (
           <div key={col.head} className={`ft-col${col.row ? ' ft-row' : ''}${col.wide ? ' ft-wide' : ''}`}>
-            <h4>{col.head}</h4>
+            <h2>{col.head}</h2>
             <ul>
               {col.links.map((l) => (
                 <li key={l.label}>
@@ -80,7 +80,7 @@ export default function Footer() {
         ))}
 
         <div className="ft-col ft-follow ft-row">
-          <h4>Follow Us</h4>
+          <h2>Follow Us</h2>
           <div className="ft-socials">
             {site.socials.map((s) => (
               <a

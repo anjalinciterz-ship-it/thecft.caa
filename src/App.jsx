@@ -34,14 +34,15 @@ const CMSPage = lazy(() => import('./pages/CMSPage'));
 
 /* The boundary holds the shape of a page while its chunk arrives, using the same
    skeleton bars the library already shows while a list loads, so the swap does
-   not shove the layout. */
+   not shove the layout. It is tall by design: see .route-pending in global.css. */
 function RoutePending() {
   return (
     <div className="route-pending sk-stack" role="status">
       <span className="sr-only">Loading this page…</span>
       <span className="sk" />
-      <span className="sk" />
-      <span className="sk" />
+      {Array.from({ length: 12 }, (_, i) => (
+        <span key={i} className="sk" style={{ '--i': i }} />
+      ))}
     </div>
   );
 }

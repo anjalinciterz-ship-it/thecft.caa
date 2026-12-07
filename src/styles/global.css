@@ -263,6 +263,10 @@ p{margin:0 0 1em;}
 .nav-toggle{display:none;background:none;border:1px solid rgba(255,255,255,.3);border-radius:10px;color:var(--text);width:42px;height:42px;font-size:calc(20px * var(--ts-h,1));cursor:pointer;}
 .user-pill{display:flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border-radius:50px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);font-size:calc(13px * var(--ts,1));font-weight:700;}
 .user-pill .av{width:26px;height:26px;border-radius:50%;background:var(--gold-400);color:#120a24;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;}
+/* The drawer's copy of Log Out. It has no width on desktop, where the top bar
+   keeps its own button; the 1080 block below turns it on where that button is
+   taken off. */
+.nav-logout{display:none;}
 
 @media (max-width:1080px){
   .nav-links{position:absolute;top:100%;left:16px;right:16px;flex-direction:column;align-items:stretch;
@@ -272,6 +276,16 @@ p{margin:0 0 1em;}
   .nav-links a{padding:12px 16px;}
   .nav-toggle{display:block;}
   .nav-actions .btn-ghost-desktop{display:none;}
+  /* Log Out leaves the top bar for the drawer. Logo, Dashboard and the menu
+     control are three things a phone line can hold; four is what pushed the
+     Dashboard pill over the wordmark. */
+  .nav-actions .header-logout{display:none;}
+  .nav-links .nav-logout{display:flex;align-items:center;width:100%;text-align:left;
+    margin-top:6px;padding:12px 16px;border:0;border-top:1px solid rgba(255,255,255,.12);
+    background:none;color:var(--cream-dim);font-family:inherit;font-size:calc(13.5px * var(--ts,1));
+    font-weight:600;cursor:pointer;transition:color .2s;}
+  .nav-links .nav-logout:hover,.nav-links .nav-logout:focus-visible{color:var(--text-on-dark);}
+  .nav-links .nav-logout:disabled{opacity:.6;cursor:default;}
   .brand-logo{height:40px;}
   .brand-crest{height:40px;}
 }
@@ -938,7 +952,7 @@ section{padding:var(--section-py) 0;}
   display:grid;grid-template-columns:repeat(5,1fr) 1.1fr;gap:34px;
 }
 /* .55 alpha blends to #7a747f on ivory — 4.17:1, under the 4.5:1 AA floor for 11px text. --plum-muted is 6.56:1. */
-.ft-col h4{margin:0 0 18px;font-family:var(--font-body);font-weight:800;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--plum-muted);}
+.ft-col h2{margin:0 0 18px;font-family:var(--font-body);font-weight:800;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--plum-muted);}
 .ft-col ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:13px;}
 .ft-col a{font-size:calc(12.5px * var(--ts,1));font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#120a24;transition:color .2s;}
 .ft-col a:hover{color:var(--violet-500);}
@@ -980,7 +994,7 @@ section{padding:var(--section-py) 0;}
      cannot share a line the items move down as a single block, which keeps both
      links, or all four icons, on one line instead of stranding the last. */
   .ft-row{grid-column:1 / -1;display:flex;align-items:center;flex-wrap:wrap;gap:12px 18px;}
-  .ft-row h4{margin:0;}
+  .ft-row h2{margin:0;}
   .ft-row ul{flex-direction:row;flex-wrap:wrap;gap:12px 18px;}
   /* Sideways links are tapped, not read past, so they get the same hit box the
      rest of the site uses: padding grows it, the matching negative margin puts
@@ -1235,7 +1249,7 @@ section{padding:var(--section-py) 0;}
 .book-card-cover img{width:100%;height:100%;object-fit:contain;transition:transform .5s ease;}
 .book-card:hover .book-card-cover img{transform:scale(1.04);}
 .book-card-body{display:flex;flex-direction:column;flex:1;padding:var(--card-pad);}
-.book-card h3{font-size:calc(var(--t-h3) * var(--ts-h,1));line-height:1.22;color:var(--text-on-dark);margin:8px 0 4px;}
+.book-card h2{font-size:calc(var(--t-h3) * var(--ts-h,1));line-height:1.22;color:var(--text-on-dark);margin:8px 0 4px;}
 .book-card .by{margin:0 0 12px;font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:var(--cream-dimmer);}
 .book-card .blurb{margin:0 0 18px;font-size:calc(var(--t-body) * var(--ts,1));line-height:1.68;color:var(--cream-dim);}
 /* The tracks chip and the button are one footer, pinned to the bottom of the
@@ -1432,7 +1446,7 @@ section{padding:var(--section-py) 0;}
   .book-card{flex-direction:column;align-items:stretch;}
   .book-card-cover{flex:none;width:min(70%,260px);margin:22px auto 0;aspect-ratio:2/3;}
   .book-card-body{padding:16px 20px 22px;}
-  .book-card h3{font-size:calc(22px * var(--ts-h,1));}
+  .book-card h2{font-size:calc(22px * var(--ts-h,1));}
 }
 
 /* ---------- Your Next Step (home closer) ---------- */
@@ -1646,8 +1660,10 @@ section{padding:var(--section-py) 0;}
   max-height:var(--md-h1,none);
   overflow-y:auto;overscroll-behavior:contain;
 }
-/* The card stays out of the way while its own dialog is on screen. */
-[data-morph-open]{visibility:hidden;}
+/* The card stays out of the way while its own dialog is on screen. When the
+   control is a button lying over the card rather than the card itself, the
+   attribute sits on the child, so the surface has to be hidden through it. */
+[data-morph-open],.t-card:has(.t-open[data-morph-open]){visibility:hidden;}
 
 .md-desc{animation:md-rise var(--md-dur,.3s) var(--md-ease,ease-out) both;animation-delay:calc(var(--md-dur,.3s) * .45);}
 [data-out="1"] .md-desc{animation-name:md-sink;animation-delay:0s;}
@@ -1732,8 +1748,18 @@ section{padding:var(--section-py) 0;}
 @media (prefers-reduced-motion:reduce){
   .sk::after{animation:none;background:rgba(240,226,199,.05);}
 }
-/* The band a route swap shows while its chunk arrives, in the page column. */
-.route-pending{max-width:var(--maxw);margin:0 auto;padding:clamp(84px,12vh,150px) 28px 40px;}
+/* The band a route swap shows while its chunk arrives, in the page column.
+   It fills a screen on purpose. The page mounts about a third of a second later,
+   several times taller than this, and whatever sits under the mount point moves
+   by that whole difference. Measured live, that single push moved the footer
+   2500px down while it was still in view, which is 0.53 of layout shift on
+   almost every page. Holding the footer below the fold for the duration of the
+   load turns the same growth into a change nobody can see. */
+/* A plain stack of thirteen lines, each a little narrower than the last, so the
+   band reads as a page arriving rather than an empty screen waiting. */
+.route-pending{max-width:var(--maxw);margin:0 auto;padding:clamp(84px,12vh,150px) 28px 40px;min-height:100vh;}
+.route-pending .sk:nth-child(2){height:26px;margin-bottom:24px;border-radius:10px;}
+.route-pending .sk:nth-child(n+3){width:calc(100% - var(--i, 0) * 6%);}
 
 /* ---------- legal pages ---------- */
 
@@ -1748,17 +1774,19 @@ section{padding:var(--section-py) 0;}
 }
 .bs-tab:hover{color:var(--text);}
 .bs-tab.active{background:var(--gold-grad);color:#241a45;font-weight:800;box-shadow:0 10px 26px rgba(201,151,62,.28);}
-.bs-stage{position:relative;width:100%;height:clamp(430px,44vw,590px);overflow:hidden;}
+.bs-stage{position:relative;width:100%;height:clamp(430px,44vw,590px);overflow:hidden;touch-action:pan-y;}
+.bs-stage.is-dragging{user-select:none;cursor:grabbing;}
 .bs-card{
   position:absolute;left:50%;top:0;height:100%;width:min(72vw,960px);
   display:flex;align-items:stretch;overflow:hidden;
   border-radius:clamp(30px,4.5vw,58px);border:1px solid var(--glass-border);
   background:linear-gradient(150deg,var(--ink-700) 0%,var(--ink-900) 55%,var(--ink-950) 100%);
   box-shadow:var(--glass-shadow);
-  transform:translateX(calc(-50% + var(--pos) * (min(72vw,960px) + 26px)));
+  transform:translateX(calc(-50% + var(--pos) * (min(72vw,960px) + 26px) + var(--drag,0px)));
   transition:transform .7s cubic-bezier(.24,.72,.18,1);
   z-index:2;
 }
+.bs-stage.is-dragging .bs-card{transition:none;}
 .bs-card.is-center{z-index:3;}
 .bs-card:not(.is-center){cursor:pointer;}
 .bs-card::after{
@@ -1786,12 +1814,17 @@ section{padding:var(--section-py) 0;}
   transition:background .25s ease,color .25s ease,border-color .25s ease;
 }
 .bs-cta:hover .bs-cta-ico{background:var(--gold-grad);border-color:transparent;color:#241a45;}
-.bs-art{position:relative;z-index:1;width:53%;display:grid;place-items:center;padding:clamp(18px,2.4vw,34px) clamp(24px,3vw,44px);}
+/* The single grid row is capped to the art box rather than allowed to grow to
+   the cover's own height: an auto row makes the image's max-height:100% resolve
+   against itself, so the cover outgrew the card by up to 84px and the stage
+   sliced its bottom line off. minmax(0,1fr) gives the row the card's height and
+   the cover shrinks to fit whole. */
+.bs-art{position:relative;z-index:1;width:53%;display:grid;grid-template-rows:minmax(0,1fr);place-items:center;padding:clamp(18px,2.4vw,34px) clamp(24px,3vw,44px);}
 .bs-art::before{content:"";position:absolute;inset:8% 6%;background:radial-gradient(closest-side,rgba(230,185,106,.26),rgba(230,185,106,0) 72%);}
 .bs-art img{position:relative;max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 34px 60px rgba(5,2,15,.6));}
 @media (max-width:860px){
   .bs-stage{height:620px;}
-  .bs-card{width:86vw;flex-direction:column;transform:translateX(calc(-50% + var(--pos) * (86vw + 18px)));}
+  .bs-card{width:86vw;flex-direction:column;transform:translateX(calc(-50% + var(--pos) * (86vw + 18px) + var(--drag,0px)));}
   .bs-copy{width:100%;justify-content:flex-start;padding:26px 24px 6px;}
   .bs-blurb{margin-bottom:12px;}
   .bs-art{width:100%;flex:1;min-height:230px;padding:6px 26px 26px;}
@@ -2233,7 +2266,16 @@ img.touch-f-ico{width:16px;height:16px;object-fit:contain;}
   transform:translateY(-4px);border-color:rgba(201,151,62,.55);
   box-shadow:0 18px 42px rgba(18,10,36,.10);
 }
-.t-card:focus-visible{outline:2px solid var(--gold-ink);outline-offset:3px;}
+.t-card:focus-visible,.t-open:focus-visible{outline:2px solid var(--gold-ink);outline-offset:3px;}
+/* The whole card opens the dialog, but the control has to be a real button, so it
+   is an invisible one pinned over the figure. It inherits the radius because the
+   morph reads the trigger's own corner to start from, and the ring is drawn
+   inside the edge since the card clips anything that tries to sit outside it. */
+.t-open{
+  position:absolute;inset:0;z-index:1;margin:0;padding:0;border:0;border-radius:inherit;
+  background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;
+}
+.t-open:focus-visible{outline-offset:-3px;}
 .t-body{margin:0 0 4px;}
 .t-body p{color:var(--plum-muted);font-size:calc(16.5px * var(--ts,1));line-height:1.72;margin:0 0 12px;}
 .t-body p:first-child{color:var(--plum-text);}
@@ -3274,7 +3316,7 @@ img.touch-f-ico{width:16px;height:16px;object-fit:contain;}
   .wc2-benefits li:nth-child(3){padding:0;border-left:0;}
   .wc2-benefits li+li,
   .wc2-benefits li:nth-child(n+3){border-top:1px solid rgba(248,245,239,0.16);padding-top:28px;margin-top:28px;}
-  .wc2-eyebrow{font-size:10.5px;letter-spacing:.22em;gap:12px;}
+  .wc2-eyebrow{font-size:11px;letter-spacing:.22em;gap:12px;}
   .wc2-when i{display:none;}
   .wc2-when{gap:8px;padding:11px 20px;}
 }
@@ -3561,7 +3603,10 @@ img.touch-f-ico{width:16px;height:16px;object-fit:contain;}
 .au-check input:focus-visible + .box{box-shadow:0 0 0 3px rgba(232,185,95,.3);}
 .au-check a{color:var(--color-champagne-gold);text-decoration:underline;text-underline-offset:3px;}
 .au-rowline{display:flex;align-items:center;justify-content:space-between;gap:12px;}
-.au-forgot{color:rgba(248,245,239,.85);font:600 13px/1 var(--font-body);text-decoration:underline;text-underline-offset:3px;}
+/* Thirteen pixels of underline is not a thumb target, so the link keeps its
+   exact place in the line and buys the height with padding and an equal
+   negative margin. */
+.au-forgot{color:rgba(248,245,239,.85);font:600 13px/1 var(--font-body);text-decoration:underline;text-underline-offset:3px;padding:16px 6px;margin:-16px -6px;}
 .au-forgot:hover{color:var(--color-champagne-gold);}
 .au-err{
   margin:0;padding:10px 14px;border:1px solid rgba(255,120,120,.55);border-radius:10px;
@@ -3657,6 +3702,12 @@ img.touch-f-ico{width:16px;height:16px;object-fit:contain;}
   font:800 12px/1 var(--font-body);letter-spacing:.06em;
 }
 .cs-title{margin:14px 0 0;color:var(--plum-text);font:700 17px/1.32 var(--font-body);}
+/* A collapsed card is only a tenth of the row, and the longest word in these
+   names ("Transformation") is wider than that card's whole text column, so it
+   ran past the edge. The title follows the row: it grows with the viewport while
+   the row grows, and stops at 14.5px once the wide container reaches its 1440px
+   cap and the cards stop getting wider. */
+.cs-card:not(.cs-on) .cs-title{font-size:clamp(13px,1vw,14.5px);}
 .cs-on .cs-title{margin-top:16px;font-family:var(--font-body);font-weight:800;font-size:calc(clamp(22px,1.8vw,30px) * var(--ts-h,1));line-height:1.18;letter-spacing:-.01em;}
 .cs-short{display:none;margin:12px 0 0;color:var(--plum-muted);font:400 14.5px/1.62 var(--font-body);}
 .cs-on .cs-short{display:block;}
@@ -3679,7 +3730,13 @@ img.touch-f-ico{width:16px;height:16px;object-fit:contain;}
   .cs-on .cs-explore{padding:0;border-radius:0;background:none;box-shadow:none;color:var(--gold-ink);font-size:calc(13px * var(--ts,1));font-weight:700;}
   .cs-on .cs-body{padding:20px 22px;}
 }
-@media (max-width:940px){
+/* Below 1361px the accordion cannot work: five cards sharing one row leaves the
+   four collapsed ones about 130px wide, which cuts "Transformation" mid-word and
+   leaves a tall empty void under it. They were stacking from 941px, which is
+   exactly where a phone in desktop view or a portrait tablet lands, so the
+   stacked treatment now runs up to the width where the collapsed cards stop
+   being cut. */
+@media (max-width:1360px){
   .cs-acc{flex-direction:column;min-height:0;}
   .cs-card,.cs-on{flex:none;flex-direction:row;min-height:200px;}
   .cs-art,.cs-on .cs-art{width:40%;height:auto;aspect-ratio:auto;align-self:center;}
@@ -3745,9 +3802,12 @@ img.touch-f-ico{width:16px;height:16px;object-fit:contain;}
   /* BOOKS: cover on top, full-width gold pill, arrows+dots nav row. */
   .bs-tabs{flex-wrap:nowrap;overflow-x:auto;justify-content:center;gap:8px;}
   .bs-tab{flex:none;background:var(--color-pure-white);border-radius:999px;padding:9px 12px;font-size:11px;}
-  .bs-stage{height:auto;}
-  .bs-card{flex-direction:column;width:70vw;height:auto;transform:translateX(calc(-50% + var(--pos) * (70vw + 10px)));}
-  .bs-card.is-center{position:relative;left:auto;transform:none;margin:0 auto;}
+  /* All three cards share one grid cell, so the row is as tall as the tallest
+     book rather than whichever one happens to be centred. That is what stops the
+     page below from jumping when a card is tapped: the stage used to follow the
+     centred card's own height, 698px one book and 748px the next. */
+  .bs-stage{height:auto;display:grid;justify-content:center;}
+  .bs-card{position:relative;left:auto;height:auto;grid-area:1/1;flex-direction:column;width:70vw;transform:translateX(calc(var(--pos) * (70vw + 10px) + var(--drag,0px)));}
   .bs-art{order:-1;display:flex;justify-content:center;margin:0 0 8px;}
   .bs-art img{width:min(74%,240px);height:auto;object-fit:cover;}
   .bs-cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px 16px;border-radius:999px;background:var(--gold-grad);color:var(--gold-ink);font:700 13px/1 var(--font-body);letter-spacing:.02em;text-transform:none;text-decoration:none;}
@@ -3825,7 +3885,7 @@ img.touch-f-ico{width:16px;height:16px;object-fit:contain;}
 }
 .book-card-cover{background:var(--color-lavender-mist);}
 .book-card-body .num{color:var(--gold-ink);}
-.book-card h3{color:var(--plum-text);}
+.book-card h2{color:var(--plum-text);}
 .book-card .by{color:var(--plum-muted);}
 .book-card .blurb{color:var(--plum-muted);}
 .book-card-tracks{color:var(--gold-ink);border-color:rgba(138,106,31,.4);}
@@ -4131,6 +4191,7 @@ img.touch-f-ico{width:16px;height:16px;object-fit:contain;}
   .nav-actions .btn{min-height:46px;}
   .nav-actions .btn-sm{padding:12px 20px;}
   .nav-links a{min-height:46px;}
+  .nav-links .nav-logout{min-height:46px;}
   .user-pill{min-height:46px;}
   /* One pixel less than a full line of text would still fail the 44px floor,
      so the padding is 13px: the negative margin keeps every link exactly where
@@ -4219,8 +4280,9 @@ img.touch-f-ico{width:16px;height:16px;object-fit:contain;}
 }
 @media (max-width:360px){
   /* The narrowest handsets: the tracking is what makes "WEDNESDAY, DECEMBER 9"
-     break, so the line loses letterspacing before it loses its icon. */
-  .wc2-when{font-size:10.5px;letter-spacing:.06em;padding:13px 12px;}
+     break, so the line loses letterspacing before it loses size — the eleven
+     pixel legibility floor is what the tracking gives back. */
+  .wc2-when{font-size:11px;letter-spacing:.06em;padding:13px 12px;}
   .wc2-when-day{gap:8px;}
 }
 @media (max-width:640px){
@@ -4233,9 +4295,11 @@ img.touch-f-ico{width:16px;height:16px;object-fit:contain;}
   .au-hero-img,.au-hero::after{display:none;}
   .au-grid{gap:22px;padding:18px 18px 34px;}
   .au-hero{padding-top:62px;}
-  .au-brand{top:16px;gap:10px;}
+  /* The logo shrinks to fit the band, but the link that carries it stays a
+     thumb-sized target: the box is 44 tall around the 40 pixel mark. */
+  .au-brand{top:16px;gap:10px;min-height:44px;}
   .au-brand img{height:40px;}
-  .au-eyebrow{font-size:10.5px;letter-spacing:.26em;}
+  .au-eyebrow{font-size:11px;letter-spacing:.26em;}
   .au-title{margin-top:12px;font-size:calc(clamp(30px,8.6vw,40px) * var(--ts-h,1));}
   .au-lead{margin-top:12px;font-size:14.5px;line-height:1.6;}
   .au-card{padding:24px 18px 26px;border-radius:22px;}

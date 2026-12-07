@@ -24,6 +24,7 @@ process.env.CFT_DEV_STACK_FRONTEND = WEB;
 const { startDevStack, funnelUser } = await import('../../../backend/scripts/dev-stack.mjs');
 
 const ALL_WIDTHS = [
+  { tag: '360', width: 360, height: 640, touch: true },
   { tag: '390', width: 390, height: 844, touch: true },
   { tag: '768', width: 768, height: 1024, touch: true },
   { tag: '1024', width: 1024, height: 768, touch: true },

@@ -214,6 +214,9 @@
 .db-app .db-schedule-item p,.db-app .db-order-summary p,.db-app .db-course-meta,.db-app .db-track-group{font-size:11px}
 .db-app .db-session-card>.db-muted,.db-app .db-quick-card p,.db-app .db-community-banner p,.db-app .db-search-list p{font-size:11px}
 .db-app .db-date-card>span,.db-app .db-section-title>a,.db-app .db-home-aside .db-section-title>a{font-size:11px}
+/* The three card buttons the breakpoint rules still drove under the floor: the
+   explore tiles measured 10px on a phone, the home and session rows 9px. */
+.db-app :is(.db-course-tile,.db-home-courses,.db-session-card) :is(.db-button,.db-button-secondary){font-size:11px}
 .db-app .db-profile-trigger{min-height:44px}
 .db-app .db-footer a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px}
 .db-app .db-next-link{padding:12px 8px;margin:-12px -8px}
@@ -260,8 +263,10 @@
 .db-app .db-footer-brand>a{min-width:0}
 .db-app .db-footer-links{flex:none;white-space:nowrap}
 /* The tap-size rule lifts every footer anchor to 44px, which would break the
-   rhythm of the sentence it sits inside, so the link in the middle stays inline. */
-.db-app .db-footer>.db-footer-legal a{min-width:0;min-height:0;padding:0}
+   rhythm of the sentence it sits inside. The link keeps its exact place in the
+   line and buys the same hit area with padding and an equal negative margin,
+   which is what the phone layout already does — this makes it every width. */
+.db-app .db-footer>.db-footer-legal a{min-width:0;min-height:0;padding:12px 6px;margin:-12px -6px}
 
 @media(max-width:1180px){.db-app .db-brand>.db-crest{height:46px}}
 @media(max-width:900px){.db-app .db-brand>.db-crest{height:42px}.db-app .db-footer-brand>.db-crest{height:40px}}
@@ -347,7 +352,9 @@
   .db-topbar-actions{margin-left:auto;flex:none;gap:7px;justify-content:flex-end}
   .db-visit{display:none}
   .db-profile{flex:none}
-  .db-profile-trigger{min-width:0}
+  /* The avatar alone opens the account menu, and it is 32px across, so the
+     button keeps its 44px hit area around it rather than giving it up. */
+  .db-profile-trigger{min-width:44px;justify-content:center}
   /* The name moves into the drawer header; the avatar alone opens the account menu. */
   .db-profile-trigger>span:not(.db-avatar){display:none}
   .db-main{min-height:calc(100vh - 66px)}

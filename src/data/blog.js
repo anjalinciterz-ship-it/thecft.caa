@@ -171,7 +171,6 @@ export const posts = [
     date: '2026-09-04',
     excerpt: 'Saying “I\'m fine” can become a habit. Learn what changes when you stop pretending, meet yourself honestly and practise real self compassion tonight.',
     category: 'inner-peace',
-    sourceUrl: 'https://thecft.ca/the-quiet-weight-of-pretending-youre-fine/',
     grad: 'linear-gradient(135deg,#241a45,#7a5cd6)',
   },
   {
@@ -190,7 +189,6 @@ export const posts = [
     title: 'The Difference Between Being Alone and Being With Yourself',
     excerpt: 'You can be surrounded by people and still feel alone. Discover the real difference between loneliness and solitude, and how to enjoy your own company.',
     category: 'relationships',
-    sourceUrl: 'https://thecft.ca/the-difference-between-being-alone-and-being-with-yourself/',
     grad: 'linear-gradient(135deg,#5b3fa6,#2f2258)',
   },
   {
@@ -201,7 +199,6 @@ export const posts = [
     excerpt: 'Not every life-changing moment looks dramatic. Discover how small, quiet realizations shape real transformation, and a nightly practice to notice them.',
     category: 'consciousness',
     image: '/images/blog/moments.webp',
-    sourceUrl: 'https://thecft.ca/the-moments-that-quietly-change-your-life/',
     grad: 'linear-gradient(135deg,#7a5cd6,#c9973e)',
   },
   {
@@ -211,7 +208,6 @@ export const posts = [
     title: "What If You Don't Need to Become Someone Else?",
     excerpt: "Feel like you must fix yourself before you're worthy? Discover why growth and self acceptance aren't opposites, and how to stop chasing who you 'should' be.",
     category: 'personal-growth',
-    sourceUrl: 'https://thecft.ca/what-if-you-dont-need-to-become-someone-else/',
     grad: 'linear-gradient(135deg,#c9973e,#3a2a63)',
   },
   {
@@ -230,56 +226,9 @@ export const posts = [
     title: 'Learning to Trust Yourself Again',
     excerpt: 'Stopped trusting your own decisions? Learn the real difference between intuition and fear, and small practices that rebuild self trust.',
     category: 'inner-peace',
-    sourceUrl: 'https://thecft.ca/learning-to-trust-yourself-again/',
     grad: 'linear-gradient(135deg,#5b3fa6,#c9973e)',
   },
 
-  // Published on thecft.ca; bodies still come over with the WordPress migration.
-  {
-    slug: 'from-stress-to-spiritual-growth-a-practical-roadmap',
-    title: 'From Stress to Spiritual Growth: A Practical Roadmap',
-    excerpt: 'From the CFT archives: a practical roadmap for turning everyday stress into spiritual growth.',
-    category: 'personal-growth',
-    image: '/images/photos/hedge-path.webp',
-    sourceUrl: 'https://thecft.ca/from-stress-to-spiritual-growth-a-practical-roadmap/',
-    grad: 'linear-gradient(135deg,#3a2a63,#7a5cd6)',
-  },
-  {
-    slug: 'self-awareness-without-self-judgement',
-    title: 'Self-Awareness Without Self-Judgement',
-    excerpt: 'From the CFT archives: how to observe yourself honestly without turning awareness into self-criticism.',
-    category: 'consciousness',
-    image: '/images/blog/self-awareness.webp',
-    sourceUrl: 'https://thecft.ca/self-awareness-without-self-judgement/',
-    grad: 'linear-gradient(135deg,#2f2258,#5b3fa6)',
-  },
-  {
-    slug: 'spiritual-burnout',
-    title: 'Spiritual Burnout',
-    excerpt: 'From the CFT archives: recognizing spiritual burnout and finding your way back to a sustainable practice.',
-    category: 'personal-growth',
-    image: '/images/photos/salt-flat.webp',
-    sourceUrl: 'https://thecft.ca/spiritual-burnout/',
-    grad: 'linear-gradient(135deg,#c9973e,#5b3fa6)',
-  },
-  {
-    slug: 'the-art-of-letting-go',
-    title: 'The Art of Letting Go',
-    excerpt: 'From the CFT archives: the practice of releasing what you have been holding on to for too long.',
-    category: 'inner-peace',
-    image: '/images/photos/walking-path.webp',
-    sourceUrl: 'https://thecft.ca/the-art-of-letting-go/',
-    grad: 'linear-gradient(135deg,#1a1033,#7a5cd6)',
-  },
-  {
-    slug: 'the-daily-spiritual-habits-that-actually-stick',
-    title: 'The Daily Spiritual Habits That Actually Stick',
-    excerpt: 'From the CFT archives: small daily spiritual habits designed to last beyond the first week of trying.',
-    category: 'mindfulness',
-    image: '/images/blog/daily-habits.webp',
-    sourceUrl: 'https://thecft.ca/7-daily-spiritual-habits-that-actually-stick/',
-    grad: 'linear-gradient(135deg,#3a2a63,#c9973e)',
-  },
 ];
 
 const bySlug = new Map(posts.map((p) => [p.slug, p]));
@@ -315,14 +264,6 @@ export const postMeta = (p) => {
     blurb: p.dek || p.excerpt || null,
   };
 };
-
-// Real, same-topic articles for the "Related insights" rail on article pages.
-// Hosted articles first so the rail never leads readers off-site unnecessarily.
-export const relatedPosts = (p, n = 3) =>
-  posts
-    .filter((x) => x.slug !== p.slug && x.category === p.category)
-    .sort((a, b) => (hasBody(b.slug) ? 1 : 0) - (hasBody(a.slug) ? 1 : 0))
-    .slice(0, n);
 
 // Full-text probe over the markdown bodies, used by the library search alongside
 // the synchronous title/excerpt/category match. Resolves to matching slugs.

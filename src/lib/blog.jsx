@@ -93,12 +93,10 @@ export function BlogProvider({ children }) {
       getPost: (slug) => rows.find((row) => row.slug === slug) || null,
       hasBody,
       loadBody: (row) => (row?.remote ? loadRemoteBody(row.slug) : loadStaticBody(row.slug)),
-      // Same topic, and never a dead end: an article with a body beats an
-      // archive stub that only points off-site.
+      // Same topic, three of them, never the article being read.
       related: (row, count = 3) =>
         rows
           .filter((candidate) => candidate.slug !== row.slug && candidate.category === row.category)
-          .sort((a, b) => Number(hasBody(b)) - Number(hasBody(a)))
           .slice(0, count),
       // The server already counted its own words; the shipped essays are
       // measured from the markdown that arrives with them.

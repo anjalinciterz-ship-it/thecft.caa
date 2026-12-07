@@ -283,8 +283,11 @@ export default function HlsVideoPlayer({ src, poster, title, guid, autoPlay }) {
         <div className="hx-cue" aria-live="polite"><span>{activeCue}</span></div>
       )}
 
+      {/* The name has to contain the words printed on the poster, or a screen
+          reader and a sighted reader are told different things about the same
+          button: "Play" alone was not "Play video". */}
       {showPoster && !error && (
-        <button type="button" className="hx-poster" onClick={begin} aria-label={ended ? `Watch again: ${title}` : `Play: ${title}`}>
+        <button type="button" className="hx-poster" onClick={begin} aria-label={`${ended ? 'Watch again' : 'Play video'}: ${title}`}>
           {poster && <img src={poster} alt="" aria-hidden="true" />}
           <span className="hx-poster-scrim" aria-hidden="true" />
           <span className="hx-big-play" aria-hidden="true"><PlayIcon /></span>

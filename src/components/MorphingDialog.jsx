@@ -82,22 +82,32 @@ export function MorphingDialogTrigger({ as: Tag = 'div', children, label, classN
     }
   }, [phase, triggerRef]);
 
+  /* A native button already carries the role, the tab stop and the Enter/Space
+     activation, so adding them again would double-fire openDialog and put a
+     redundant role on a control that does not need one. Only the stand-in
+     elements (a div, a figure) need the synthetic treatment. */
+  const native = Tag === 'button';
+
   return (
     <Tag
       ref={triggerRef}
       className={className}
       data-morph-open={phase === 'idle' ? undefined : ''}
-      role="button"
-      tabIndex={0}
+      role={native ? undefined : 'button'}
+      tabIndex={native ? undefined : 0}
       aria-haspopup="dialog"
       aria-label={label}
       onClick={openDialog}
-      onKeyDown={(e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          openDialog();
-        }
-      }}
+      onKeyDown={
+        native
+          ? undefined
+          : (e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                openDialog();
+              }
+            }
+      }
       {...rest}
     >
       {children}

@@ -13,7 +13,11 @@ export default function TestimonialCard({ t }) {
 
   return (
     <MorphingDialog transition={{ type: 'spring', bounce: 0.05, duration: 0.28 }} maxWidth={720}>
-      <MorphingDialogTrigger as="figure" className="t-card" label={`Read ${t.name}'s full testimonial`}>
+      {/* The card is a figure, and a figure may not be handed role="button", so
+          the control is a transparent button laid over it instead. The button has
+          no words of its own, which is why it needs the name the card was
+          stripped of: an aria-label on the card contradicted the text it reads. */}
+      <figure className="t-card">
         <blockquote className="t-body">
           <p>{`“${t.lead}”`}</p>
         </blockquote>
@@ -24,7 +28,9 @@ export default function TestimonialCard({ t }) {
             Read full story →
           </span>
         </figcaption>
-      </MorphingDialogTrigger>
+
+        <MorphingDialogTrigger as="button" className="t-open" label={`Read the full story from ${t.name}`} />
+      </figure>
 
       <MorphingDialogContainer>
         <MorphingDialogContent className="t-dialog" label={`Testimonial from ${t.name}`}>

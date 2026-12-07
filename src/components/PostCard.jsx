@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
 import { categoryLabel, postMeta } from '../data/blog';
-import { useBlog } from '../lib/blog';
 import { Icon } from './icons';
 
 /* Editorial library card. The title is the single link (stretched over the
@@ -8,14 +7,8 @@ import { Icon } from './icons';
    `linkTabIndex` exists for the duplicated marquee on the home page: that copy
    is aria-hidden, so its link has to leave the tab order with it. */
 export default function PostCard({ p, level = 2, linkTabIndex }) {
-  const { hasBody } = useBlog();
   const meta = postMeta(p);
-  const internal = hasBody(p);
   const Heading = `h${level}`;
-  const linkProps = internal
-    ? { to: `/blog/${p.slug}` }
-    : { href: p.sourceUrl, target: '_blank', rel: 'noreferrer' };
-  const Comp = internal ? Link : 'a';
 
   return (
     <article className="bl-card">
@@ -32,9 +25,9 @@ export default function PostCard({ p, level = 2, linkTabIndex }) {
       <div className="bl-card-body">
         <span className="bl-cat">{categoryLabel(p.category)}</span>
         <Heading className="bl-card-head">
-          <Comp className="bl-card-title" {...linkProps} tabIndex={linkTabIndex}>
+          <Link className="bl-card-title" to={`/blog/${p.slug}`} tabIndex={linkTabIndex}>
             {p.title}
-          </Comp>
+          </Link>
           <span className="bl-tarrow" aria-hidden="true">
             →
           </span>
@@ -42,7 +35,7 @@ export default function PostCard({ p, level = 2, linkTabIndex }) {
         {meta.blurb && <p className="bl-dek">{meta.blurb}</p>}
         <span className="bl-foot">
           <span className="bl-read" aria-hidden="true">
-            {internal ? 'Read Article' : 'Read on thecft.ca'}
+            Read Article
             <Icon name="arrow" size={14} />
           </span>
           {meta.series && <span className="bl-series">{meta.series}</span>}

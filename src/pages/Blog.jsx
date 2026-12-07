@@ -13,13 +13,7 @@ const FEATURED_SLUG = 'the-moments-that-quietly-change-your-life';
 const PER_PAGE = 7;
 
 function Lead({ p, isPick }) {
-  const { hasBody } = useBlog();
   const meta = postMeta(p);
-  const internal = hasBody(p);
-  const linkProps = internal
-    ? { to: `/blog/${p.slug}` }
-    : { href: p.sourceUrl, target: '_blank', rel: 'noreferrer' };
-  const Comp = internal ? Link : 'a';
 
   return (
     <article className="bl-feat">
@@ -30,13 +24,13 @@ function Lead({ p, isPick }) {
         {isPick && <span className="bl-feat-flag">Featured Insight</span>}
         <span className="bl-cat">{categoryLabel(p.category)}</span>
         <h2 className="bl-feat-head">
-          <Comp className="bl-feat-title" {...linkProps}>
+          <Link className="bl-feat-title" to={`/blog/${p.slug}`}>
             {p.title}
-          </Comp>
+          </Link>
         </h2>
         {meta.blurb && <p className="bl-feat-dek">{meta.blurb}</p>}
         <span className="bl-read" aria-hidden="true">
-          {internal ? 'Read Article' : 'Read on thecft.ca'}
+          Read Article
           <Icon name="arrow" size={15} />
         </span>
       </div>

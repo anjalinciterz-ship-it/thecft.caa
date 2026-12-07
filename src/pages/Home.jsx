@@ -372,11 +372,27 @@ function Hero() {
    the critical path of the largest paint; the fold is where that stops. */
 const HomeSections = lazy(() => import('./HomeSections'));
 
+/* The half second the chunk takes would otherwise end with the footer being
+   thrown down the page, because at desktop the hero alone leaves its top edge
+   inside the viewport. The bars hold a screen of space, so the sections arrive
+   below the fold and nothing visible moves. Same .route-pending the router
+   boundary uses. */
+function SectionsPending() {
+  return (
+    <div className="route-pending sk-stack" aria-hidden="true">
+      <span className="sk" />
+      {Array.from({ length: 12 }, (_, i) => (
+        <span key={i} className="sk" style={{ '--i': i }} />
+      ))}
+    </div>
+  );
+}
+
 export default function Home() {
   return (
     <div className="home">
       <Hero />
-      <Suspense fallback={null}>
+      <Suspense fallback={<SectionsPending />}>
         <HomeSections />
       </Suspense>
     </div>
