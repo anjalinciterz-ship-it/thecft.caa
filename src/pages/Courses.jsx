@@ -4,7 +4,7 @@ import { categoryLabel } from '../data/courses';
 import { OfferingPrice, findOffering, useCatalog } from '../lib/catalog';
 import { site } from '../data/site';
 import CourseShowcase from '../components/CourseShowcase';
-import CourseBanner from '../components/CourseBanner';
+import CourseBanner, { listingArt } from '../components/CourseBanner';
 import { Icon } from '../components/icons';
 import { NextCallNotice, WisdomCallCta } from '../components/ScheduleCta';
 import { useNextWisdomCall } from '../lib/schedule';
@@ -104,7 +104,7 @@ function Guidance() {
         {course && (
           <div className="cq-guide-result">
             <div className="cq-guide-art">
-              <CourseBanner course={course} />
+              <CourseBanner course={course} {...listingArt(course)} />
             </div>
             <div className="cq-guide-body">
               <span className="cq-num" aria-hidden="true">

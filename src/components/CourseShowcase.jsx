@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import CourseBanner from './CourseBanner';
+import CourseBanner, { listingArt } from './CourseBanner';
 import { Icon } from './icons';
 import { OfferingPrice } from '../lib/catalog';
 import { useAuth } from '../lib/auth';
@@ -20,7 +20,7 @@ export default function CourseShowcase({ course, index }) {
           and three of the five banners rendered ~22% shorter than the other two. */}
       <div className={imgLeft ? 'container cq-show-grid' : 'container cq-show-grid cq-art-right'}>
         <div className={imgLeft ? 'cq-show-art' : 'cq-show-art cq-flip'}>
-          <CourseBanner course={course} loading={index === 0 ? 'eager' : 'lazy'} />
+          <CourseBanner course={course} loading={index === 0 ? 'eager' : 'lazy'} {...listingArt(course)} />
         </div>
         <div className="cq-show-body">
           <span className="cq-num" aria-hidden="true">

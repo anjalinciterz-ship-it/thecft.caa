@@ -74,14 +74,19 @@ export const courses = [
     image: '/images/courses/accelerator.png',
     banner: '/images/courses/accelerator-banner.webp',
     // pageBanner is the client's own artwork, used for the course page hero and
-    // since 2026-11-19 for the Home program rail too. The /courses listing cards
-    // keep `banner`, which the server catalog owns. It is a different file with a
-    // different shape, so it carries its own size: reserving the page
+    // since 2026-11-19 for the Home program rail too. It is a different file with
+    // a different shape, so it carries its own size: reserving the page
     // hero with the listing numbers asks for a box about 2% too tall, and the
     // image then shifts it when it decodes.
     pageBanner: '/images/courses/accelerator-page-banner.webp',
     pageBannerW: 1688,
     pageBannerH: 932,
+    // coursesBanner is the artwork he supplied on 2026-12-07 for the /courses
+    // listing only. `banner` stays what it is everywhere else it appears: the
+    // checkout summary, the dashboard cards and the Keep Exploring grid.
+    coursesBanner: '/images/courses/accelerator-courses-banner.webp',
+    coursesBannerW: 1654,
+    coursesBannerH: 951,
     introVideo: introVideo('4d259eb2-4d10-4f1c-9202-47c90fba7ac4'),
     grad: 'linear-gradient(135deg,#3a2a63,#7a5cd6)',
     description:
@@ -214,6 +219,11 @@ export const courses = [
     pageBanner: '/images/courses/sa-series-page-banner.webp',
     pageBannerW: 1688,
     pageBannerH: 932,
+    // His 2026-12-07 artwork for the /courses listing, this program only. SA2
+    // keeps its own listing banner because he has not sent a new one for it.
+    coursesBanner: '/images/courses/sa1-courses-banner.webp',
+    coursesBannerW: 1668,
+    coursesBannerH: 943,
     introVideo: introVideo('981721b9-ca89-43c5-8e89-c723d281fe4d'),
     grad: 'linear-gradient(135deg,#5b3fa6,#c9973e)',
     description:
